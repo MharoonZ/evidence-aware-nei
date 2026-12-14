@@ -1,0 +1,3 @@
+healthy after 1.0 s (2 attempt(s))
+smoke test passed: label SUPPORT, probabilities sum to 1.000000
+load: 17049 predictions, median latency 2.1 ms, median memory 94.5 MiB

@@ -1,0 +1,9 @@
+{
+  "anomalous": false,
+  "reasons": [],
+  "flagged_share": 0.35,
+  "latency_ratio": 1.0437956204379562,
+  "memory_ratio": 0.9842223891810667,
+  "stable_samples": 20,
+  "candidate_samples": 20
+}

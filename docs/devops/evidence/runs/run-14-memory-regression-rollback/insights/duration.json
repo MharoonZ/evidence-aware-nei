@@ -1,0 +1,8 @@
+{
+  "earlier_successful_runs": 7,
+  "method": "robust z-score (median, MAD)",
+  "anomalous": false,
+  "median_s": 261.0,
+  "current_s": 264.1764557361603,
+  "robust_z": 0.31
+}

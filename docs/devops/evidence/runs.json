@@ -1,0 +1,1718 @@
+[
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T12:47:25Z",
+  "databaseId": 49289654854,
+  "displayTitle": "Evidence Aware NEI Detection: complete project with AI-assisted CI/CD\u00e2\u20ac\u00a6",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "87c81f606bf8f2914141d988d780b883079eff0c",
+  "number": 1,
+  "wall_seconds": 254.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 8.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 78.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-node@v7": 6.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Install Python dependencies": 9.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 1.0,
+     "Python pipeline tests with coverage": 20.0,
+     "Assignment 3 suites, API and backend": 12.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 13.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 2.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 65.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@v4": 7.0,
+     "Run docker/login-action@v4": 1.0,
+     "Build (layer cache from earlier runs) and push": 46.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@v4": 0.0,
+     "Post Run docker/setup-buildx-action@v4": 3.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 73.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 9.0,
+     "Run docker/login-action@v4": 1.0,
+     "Start the stable version (the one in service)": 0.0,
+     "Start the candidate and run health check, smoke test and load": 50.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 1.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run docker/login-action@v4": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 17.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 8.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T12:52:54Z",
+  "databaseId": 49290632718,
+  "displayTitle": "ci: pin third-party actions to commit SHAs (CodeQL actions/unpinned-tag)",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "8046cbd90d0775b476e5b26a2b6844053cd5e8bd",
+  "number": 2,
+  "wall_seconds": 268.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 6.0,
+    "steps": {
+     "Set up job": 0.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 26.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 13.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 78.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 2.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Install Python dependencies": 11.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 1.0,
+     "Python pipeline tests with coverage": 20.0,
+     "Assignment 3 suites, API and backend": 17.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 16.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 30.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 3.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 11.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 118.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 12.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Start the stable version (the one in service)": 53.0,
+     "Start the candidate and run health check, smoke test and load": 40.0,
+     "Canary analysis (anomaly detection against the stable version)": 1.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 2.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 24.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 9.0,
+     "Duration of this run against earlier runs": 4.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T12:58:39Z",
+  "databaseId": 49291679274,
+  "displayTitle": "ci: sample container CPU and memory while the load is running",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "c21d5170d56ff092e9499413fbef91b120547c4b",
+  "number": 3,
+  "wall_seconds": 274.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 10.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 3.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 75.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-node@v7": 4.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Install Python dependencies": 8.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 20.0,
+     "Assignment 3 suites, API and backend": 13.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 13.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 15.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 1.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Run actions/upload-artifact@v7": 0.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 30.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 9.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 121.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 12.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 51.0,
+     "Start the candidate and run health check, smoke test and load": 44.0,
+     "Canary analysis (anomaly detection against the stable version)": 1.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 1.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 11.0,
+     "Duration of this run against earlier runs": 3.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T12:58:46Z",
+  "databaseId": 49291700558,
+  "displayTitle": "Simplify temperature scaling in softmax",
+  "event": "pull_request",
+  "headBranch": "demo/seeded-bug",
+  "headSha": "1cd024b8311d82b9b22022717a50330e30437fa6",
+  "number": 4,
+  "wall_seconds": 79.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 10.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 4.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 1.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 23.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 2.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 10.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Comment on the pull request": 1.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "failure",
+    "seconds": 24.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 4.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Install Python dependencies": 10.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 1.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "success",
+    "seconds": 22.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 13.0,
+     "Collect the logs of the failed jobs": 1.0,
+     "Classify the failure and recommend a recovery": 1.0,
+     "Comment on the pull request": 1.0,
+     "Run actions/upload-artifact@v7": 0.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 16.0,
+    "steps": {
+     "Set up job": 0.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 8.0,
+     "Duration of this run against earlier runs": 1.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T12:59:52Z",
+  "databaseId": 49291894082,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/memory-regression",
+  "headSha": "d5485133734f975e7d4a12b1bef1a155829deea5",
+  "number": 5,
+  "wall_seconds": 262.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 4.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 75.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Install Python dependencies": 10.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 22.0,
+     "Assignment 3 suites, API and backend": 16.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 17.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 35.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 7.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 17.0,
+     "Build summary": 1.0,
+     "Post Build (layer cache from earlier runs) and push": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 2.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 116.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 15.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 47.0,
+     "Start the candidate and run health check, smoke test and load": 42.0,
+     "Canary analysis (anomaly detection against the stable version)": 2.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 19.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 10.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T12:59:54Z",
+  "databaseId": 49291901875,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/broken-image",
+  "headSha": "e236e08c940675781ac6350a60f7913d5178e46c",
+  "number": 6,
+  "wall_seconds": 239.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 8.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 74.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Install Python dependencies": 9.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 21.0,
+     "Assignment 3 suites, API and backend": 13.0,
+     "Assignment 3 suite, pipeline white-box": 2.0,
+     "Assignment 3 suite, command line": 15.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 32.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 8.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Build (layer cache from earlier runs) and push": 15.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 2.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "failure",
+    "seconds": 76.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 14.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 2.0,
+     "Start the stable version (the one in service)": 47.0,
+     "Start the candidate and run health check, smoke test and load": 1.0,
+     "Decide": 0.0,
+     "Roll back, verify the stable version and diagnose": 1.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 34.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-python@v7": 11.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 8.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T13:05:56Z",
+  "databaseId": 49293036425,
+  "displayTitle": "ci: fix rollback step, read test logs from the artifact in triage, ad\u00e2\u20ac\u00a6",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "a5fa2dd6bc6342023562b2528237fe4a63c91ae9",
+  "number": 7,
+  "wall_seconds": 261.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 8.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 73.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 4.0,
+     "Run actions/setup-node@v7": 3.0,
+     "Run actions/setup-python@v7": 5.0,
+     "Install Python dependencies": 8.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 18.0,
+     "Assignment 3 suites, API and backend": 12.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 12.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 13.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 8.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 123.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 6.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 15.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 50.0,
+     "Start the candidate and run health check, smoke test and load": 40.0,
+     "Canary analysis (anomaly detection against the stable version)": 3.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 1.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 21.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 10.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:06:02Z",
+  "databaseId": 49293054827,
+  "displayTitle": "Simplify temperature scaling in softmax",
+  "event": "pull_request",
+  "headBranch": "demo/seeded-bug",
+  "headSha": "baf7d829e9112527937e3655821adab454a88eda",
+  "number": 8,
+  "wall_seconds": 97.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 5.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 12.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Comment on the pull request": 4.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "failure",
+    "seconds": 19.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Install Python dependencies": 10.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 1.0
+    }
+   },
+   "Build image": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Failure triage": {
+    "conclusion": "success",
+    "seconds": 31.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 15.0,
+     "Get the test logs that the test job saved": 1.0,
+     "Collect the logs of the failed jobs": 1.0,
+     "Classify the failure and recommend a recovery": 2.0,
+     "Comment on the pull request": 2.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 26.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 11.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:06:11Z",
+  "databaseId": 49293084202,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/memory-regression",
+  "headSha": "79652ea59ba299a649ee54b33ddacbd56421b1f6",
+  "number": 9,
+  "wall_seconds": 259.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 5.0,
+    "steps": {
+     "Set up job": 0.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 1.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 73.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 1.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Install Python dependencies": 9.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 1.0,
+     "Python pipeline tests with coverage": 21.0,
+     "Assignment 3 suites, API and backend": 14.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 14.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 21.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 7.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 4.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "failure",
+    "seconds": 117.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 10.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 49.0,
+     "Start the candidate and run health check, smoke test and load": 42.0,
+     "Canary analysis (anomaly detection against the stable version)": 1.0,
+     "Decide": 0.0,
+     "Roll back, verify the stable version and diagnose": 1.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Fail the job after a rollback": 0.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 31.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-python@v7": 7.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 8.0,
+     "Duration of this run against earlier runs": 4.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:06:14Z",
+  "databaseId": 49293094216,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/broken-image",
+  "headSha": "a460e7be4b47b589df7e66b281f5a770cd0472c7",
+  "number": 10,
+  "wall_seconds": 232.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 5.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 87.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-node@v7": 4.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Install Python dependencies": 12.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 23.0,
+     "Assignment 3 suites, API and backend": 14.0,
+     "Assignment 3 suite, pipeline white-box": 2.0,
+     "Assignment 3 suite, command line": 17.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 23.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 6.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 6.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "failure",
+    "seconds": 78.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 14.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 47.0,
+     "Start the candidate and run health check, smoke test and load": 2.0,
+     "Decide": 0.0,
+     "Roll back, verify the stable version and diagnose": 2.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Fail the job after a rollback": 0.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 23.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 11.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T13:11:55Z",
+  "databaseId": 49294181128,
+  "displayTitle": "docs: describe the CI/CD pipeline",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "31d62e1d421c8870124f0d229bcc598e186dbae4",
+  "number": 11,
+  "wall_seconds": 33.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 6.0,
+    "steps": {
+     "Set up job": 0.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 21.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 9.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   }
+  }
+ },
+ {
+  "conclusion": "success",
+  "createdAt": "2026-12-14T13:14:44Z",
+  "databaseId": 49294711657,
+  "displayTitle": "ci: open an incident issue with the diagnosis after a rollback",
+  "event": "push",
+  "headBranch": "main",
+  "headSha": "5052aed1cd64e84a08bce74584fb966f787e052c",
+  "number": 12,
+  "wall_seconds": 257.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 8.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 74.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 3.0,
+     "Run actions/setup-node@v7": 2.0,
+     "Run actions/setup-python@v7": 6.0,
+     "Install Python dependencies": 8.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 20.0,
+     "Assignment 3 suites, API and backend": 13.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 12.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 26.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 16.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 0.0,
+     "Publish in the job summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 21.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 6.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 1.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "success",
+    "seconds": 118.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 12.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 51.0,
+     "Start the candidate and run health check, smoke test and load": 40.0,
+     "Canary analysis (anomaly detection against the stable version)": 1.0,
+     "Decide": 0.0,
+     "Promote the candidate to stable": 2.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-python@v7": 4.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 10.0,
+     "Duration of this run against earlier runs": 3.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:14:49Z",
+  "databaseId": 49294728179,
+  "displayTitle": "Simplify temperature scaling in softmax",
+  "event": "pull_request",
+  "headBranch": "demo/seeded-bug",
+  "headSha": "efec006f8b47c61814df7bec3ecfe2a60813d85b",
+  "number": 13,
+  "wall_seconds": 101.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 8.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 1.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 0.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "failure",
+    "seconds": 16.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 1.0,
+     "Install Python dependencies": 9.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 0.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "success",
+    "seconds": 25.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 15.0,
+     "AI code review of the diff": 0.0,
+     "AI test generation for changed files": 0.0,
+     "Run the generated tests (no secrets in this step)": 1.0,
+     "Publish in the job summary": 0.0,
+     "Comment on the pull request": 1.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Build image": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Failure triage": {
+    "conclusion": "success",
+    "seconds": 30.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 3.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 12.0,
+     "Get the test logs that the test job saved": 1.0,
+     "Collect the logs of the failed jobs": 3.0,
+     "Classify the failure and recommend a recovery": 1.0,
+     "Comment on the pull request": 1.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 28.0,
+    "steps": {
+     "Set up job": 2.0,
+     "Run actions/checkout@v7": 3.0,
+     "Run actions/setup-python@v7": 5.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 8.0,
+     "Duration of this run against earlier runs": 3.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:14:58Z",
+  "databaseId": 49294753815,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/memory-regression",
+  "headSha": "871266ff8032a8a32c83161389cd3ee1e4c519ab",
+  "number": 14,
+  "wall_seconds": 269.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 14.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-python@v7": 0.0,
+     "Find the commit to compare with": 1.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 76.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-node@v7": 4.0,
+     "Run actions/setup-python@v7": 7.0,
+     "Install Python dependencies": 8.0,
+     "Static checks (every source file must load)": 0.0,
+     "Node.js tests with coverage": 1.0,
+     "Python pipeline tests with coverage": 18.0,
+     "Assignment 3 suites, API and backend": 11.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 12.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 1.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 23.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 2.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 9.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 1.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "failure",
+    "seconds": 121.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 14.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Start the stable version (the one in service)": 47.0,
+     "Start the candidate and run health check, smoke test and load": 44.0,
+     "Canary analysis (anomaly detection against the stable version)": 2.0,
+     "Decide": 0.0,
+     "Roll back, verify the stable version and diagnose": 1.0,
+     "Open an incident issue with the diagnosis": 2.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Fail the job after a rollback": 0.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 22.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 11.0,
+     "Duration of this run against earlier runs": 2.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 2.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ },
+ {
+  "conclusion": "failure",
+  "createdAt": "2026-12-14T13:15:00Z",
+  "databaseId": 49294761937,
+  "displayTitle": "CI/CD",
+  "event": "workflow_dispatch",
+  "headBranch": "demo/broken-image",
+  "headSha": "e13143570a09021a28bcb7424c1dbdba174d93f3",
+  "number": 15,
+  "wall_seconds": 217.0,
+  "jobs": {
+   "Plan (change impact)": {
+    "conclusion": "success",
+    "seconds": 13.0,
+    "steps": {
+     "Set up job": 3.0,
+     "Run actions/checkout@v7": 5.0,
+     "Run actions/setup-python@v7": 1.0,
+     "Find the commit to compare with": 0.0,
+     "Select the jobs this change needs": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Static checks and tests": {
+    "conclusion": "success",
+    "seconds": 63.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-node@v7": 0.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Install Python dependencies": 9.0,
+     "Static checks (every source file must load)": 1.0,
+     "Node.js tests with coverage": 0.0,
+     "Python pipeline tests with coverage": 16.0,
+     "Assignment 3 suites, API and backend": 14.0,
+     "Assignment 3 suite, pipeline white-box": 1.0,
+     "Assignment 3 suite, command line": 12.0,
+     "Test summary": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/setup-node@v7": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "AI review and test generation": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Build image": {
+    "conclusion": "success",
+    "seconds": 32.0,
+    "steps": {
+     "Set up job": 4.0,
+     "Run actions/checkout@v7": 4.0,
+     "Run echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}\" >> \"$GITHUB_OUTPUT\"": 0.0,
+     "Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 11.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 1.0,
+     "Build (layer cache from earlier runs) and push": 5.0,
+     "Build summary": 0.0,
+     "Post Build (layer cache from earlier runs) and push": 2.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069": 0.0,
+     "Post Run actions/checkout@v7": 1.0,
+     "Complete job": 0.0
+    }
+   },
+   "Deploy with canary analysis": {
+    "conclusion": "failure",
+    "seconds": 76.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 3.0,
+     "Run pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2": 10.0,
+     "Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Start the stable version (the one in service)": 49.0,
+     "Start the candidate and run health check, smoke test and load": 4.0,
+     "Decide": 0.0,
+     "Roll back, verify the stable version and diagnose": 1.0,
+     "Open an incident issue with the diagnosis": 3.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Fail the job after a rollback": 0.0,
+     "Post Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   },
+   "Failure triage": {
+    "conclusion": "skipped",
+    "seconds": null,
+    "steps": {}
+   },
+   "Pipeline insights": {
+    "conclusion": "success",
+    "seconds": 21.0,
+    "steps": {
+     "Set up job": 1.0,
+     "Run actions/checkout@v7": 1.0,
+     "Run actions/setup-python@v7": 2.0,
+     "Run pip install -r requirements-lock.txt 2>&1 | tail -n 2": 10.0,
+     "Duration of this run against earlier runs": 3.0,
+     "Job results of this run": 0.0,
+     "Run actions/upload-artifact@v7": 1.0,
+     "Post Run actions/setup-python@v7": 0.0,
+     "Post Run actions/checkout@v7": 0.0,
+     "Complete job": 0.0
+    }
+   }
+  }
+ }
+]

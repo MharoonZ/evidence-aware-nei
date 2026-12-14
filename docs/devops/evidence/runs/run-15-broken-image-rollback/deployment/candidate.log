@@ -1,0 +1,1 @@
+health check failed: container nei-candidate is not running (status=exited 1); it exited with code 1 before the health check passed

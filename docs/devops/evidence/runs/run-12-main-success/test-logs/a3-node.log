@@ -1,0 +1,512 @@
+TAP version 13
+# Evidence Aware NEI: http://127.0.0.1:4291
+# Subtest: BB-01 Health check
+ok 1 - BB-01 Health check
+  ---
+  duration_ms: 29.584403
+  type: 'test'
+  ...
+# Subtest: BB-02 Home page and security headers
+ok 2 - BB-02 Home page and security headers
+  ---
+  duration_ms: 8.681013
+  type: 'test'
+  ...
+# Subtest: BB-03 Unknown page
+ok 3 - BB-03 Unknown page
+  ---
+  duration_ms: 6.381082
+  type: 'test'
+  ...
+# Subtest: BB-04 Unknown API route
+ok 4 - BB-04 Unknown API route
+  ---
+  duration_ms: 5.98334
+  type: 'test'
+  ...
+# Subtest: BB-05 Path traversal outside the frontend folder
+ok 5 - BB-05 Path traversal outside the frontend folder
+  ---
+  duration_ms: 11.444703
+  type: 'test'
+  ...
+# Subtest: BB-06 Unsupported method on a page
+ok 6 - BB-06 Unsupported method on a page
+  ---
+  duration_ms: 4.362637
+  type: 'test'
+  ...
+# Subtest: BB-07 Unsupported method on an existing API route
+ok 7 - BB-07 Unsupported method on an existing API route
+  ---
+  duration_ms: 5.165416
+  type: 'test'
+  ...
+# Subtest: BB-08 Dataset default page
+ok 8 - BB-08 Dataset default page
+  ---
+  duration_ms: 3.403997
+  type: 'test'
+  ...
+# Subtest: BB-09 Filter by label
+ok 9 - BB-09 Filter by label
+  ---
+  duration_ms: 24.692895
+  type: 'test'
+  ...
+# Subtest: BB-10 Combined split and label filter
+ok 10 - BB-10 Combined split and label filter
+  ---
+  duration_ms: 13.707653
+  type: 'test'
+  ...
+# Subtest: BB-11 Search is case-insensitive
+ok 11 - BB-11 Search is case-insensitive
+  ---
+  duration_ms: 16.632538
+  type: 'test'
+  ...
+# Subtest: BB-12 Search with no match
+ok 12 - BB-12 Search with no match
+  ---
+  duration_ms: 3.0968
+  type: 'test'
+  ...
+# Subtest: BB-13 Page number boundaries
+ok 13 - BB-13 Page number boundaries
+  ---
+  duration_ms: 22.759888
+  type: 'test'
+  ...
+# Subtest: BB-14 Unknown label value
+ok 14 - BB-14 Unknown label value
+  ---
+  duration_ms: 2.627923
+  type: 'test'
+  ...
+# Subtest: BB-15 Very long search text
+ok 15 - BB-15 Very long search text
+  ---
+  duration_ms: 11.121386
+  type: 'test'
+  ...
+# Subtest: BB-16 Split manifest
+ok 16 - BB-16 Split manifest
+  ---
+  duration_ms: 11.759227
+  type: 'test'
+  ...
+# Subtest: BB-17 Examples come from validation data only
+ok 17 - BB-17 Examples come from validation data only
+  ---
+  duration_ms: 3.219146
+  type: 'test'
+  ...
+# Subtest: BB-18 Valid prediction
+ok 18 - BB-18 Valid prediction
+  ---
+  duration_ms: 15.01224
+  type: 'test'
+  ...
+# Subtest: BB-19 Claim length boundaries
+ok 19 - BB-19 Claim length boundaries
+  ---
+  duration_ms: 8.749497
+  type: 'test'
+  ...
+# Subtest: BB-20 Evidence length boundaries
+ok 20 - BB-20 Evidence length boundaries
+  ---
+  duration_ms: 8.330537
+  type: 'test'
+  ...
+# Subtest: BB-21 Whitespace does not count towards the minimum length
+ok 21 - BB-21 Whitespace does not count towards the minimum length
+  ---
+  duration_ms: 1.980935
+  type: 'test'
+  ...
+# Subtest: BB-22 Missing and wrongly typed fields
+ok 22 - BB-22 Missing and wrongly typed fields
+  ---
+  duration_ms: 14.62793
+  type: 'test'
+  ...
+# Subtest: BB-23 Malformed JSON body
+ok 23 - BB-23 Malformed JSON body
+  ---
+  duration_ms: 1.837617
+  type: 'test'
+  ...
+# Subtest: BB-24 Wrong content type
+ok 24 - BB-24 Wrong content type
+  ---
+  duration_ms: 1.597795
+  type: 'test'
+  ...
+# Subtest: BB-25 Cross-origin request
+ok 25 - BB-25 Cross-origin request
+  ---
+  duration_ms: 3.052651
+  type: 'test'
+  ...
+# Subtest: BB-26 Oversized request body
+ok 26 - BB-26 Oversized request body
+  ---
+  duration_ms: 4.745638
+  type: 'test'
+  ...
+# Subtest: BB-27 Evidence at the character limit in a non-Latin script
+ok 27 - BB-27 Evidence at the character limit in a non-Latin script
+  ---
+  duration_ms: 8.444071
+  type: 'test'
+  ...
+# Subtest: BB-28 Text the model has no vocabulary for
+ok 28 - BB-28 Text the model has no vocabulary for
+  ---
+  duration_ms: 4.736616
+  type: 'test'
+  ...
+# Subtest: BB-29 Same input gives the same output
+ok 29 - BB-29 Same input gives the same output
+  ---
+  duration_ms: 5.679315
+  type: 'test'
+  ...
+# Subtest: BB-30 Validation examples are predicted as recorded by training
+ok 30 - BB-30 Validation examples are predicted as recorded by training
+  ---
+  duration_ms: 7.824464
+  type: 'test'
+  ...
+# Subtest: BB-31 History is newest first and saved to disk
+ok 31 - BB-31 History is newest first and saved to disk
+  ---
+  duration_ms: 7.231005
+  type: 'test'
+  ...
+# Subtest: BB-32 CSV export
+ok 32 - BB-32 CSV export
+  ---
+  duration_ms: 5.012136
+  type: 'test'
+  ...
+# Subtest: BB-33 Spreadsheet formula injection in the export
+ok 33 - BB-33 Spreadsheet formula injection in the export
+  ---
+  duration_ms: 16.051495
+  type: 'test'
+  ...
+# Subtest: BB-34 History keeps at most 500 predictions
+ok 34 - BB-34 History keeps at most 500 predictions
+  ---
+  duration_ms: 4464.697398
+  type: 'test'
+  ...
+# Subtest: BB-77 1,000 predictions within the time limit
+ok 35 - BB-77 1,000 predictions within the time limit
+  ---
+  duration_ms: 6546.73171
+  type: 'test'
+  ...
+# Subtest: BB-35 Project summary
+ok 36 - BB-35 Project summary
+  ---
+  duration_ms: 3.573459
+  type: 'test'
+  ...
+# Subtest: BB-36 Module list
+ok 37 - BB-36 Module list
+  ---
+  duration_ms: 1.13835
+  type: 'test'
+  ...
+# Subtest: BB-37 Candidate list
+ok 38 - BB-37 Candidate list
+  ---
+  duration_ms: 2.820694
+  type: 'test'
+  ...
+# Subtest: BB-38 First review of a candidate
+ok 39 - BB-38 First review of a candidate
+  ---
+  duration_ms: 3.713481
+  type: 'test'
+  ...
+# Subtest: BB-39 A reviewer changes their own decision
+ok 40 - BB-39 A reviewer changes their own decision
+  ---
+  duration_ms: 3.795957
+  type: 'test'
+  ...
+# Subtest: BB-40 Second and third reviewer
+ok 41 - BB-40 Second and third reviewer
+  ---
+  duration_ms: 4.690459
+  type: 'test'
+  ...
+# Subtest: BB-41 Reviewer name length boundaries
+ok 42 - BB-41 Reviewer name length boundaries
+  ---
+  duration_ms: 6.195002
+  type: 'test'
+  ...
+# Subtest: BB-42 Invalid decision values
+ok 43 - BB-42 Invalid decision values
+  ---
+  duration_ms: 3.015417
+  type: 'test'
+  ...
+# Subtest: BB-43 Unknown candidate
+ok 44 - BB-43 Unknown candidate
+  ---
+  duration_ms: 1.947666
+  type: 'test'
+  ...
+# Subtest: BB-44 Note longer than 500 characters
+ok 45 - BB-44 Note longer than 500 characters
+  ---
+  duration_ms: 5.057758
+  type: 'test'
+  ...
+# Subtest: BB-45 To-do, done and closed lists per reviewer
+ok 46 - BB-45 To-do, done and closed lists per reviewer
+  ---
+  duration_ms: 4.594421
+  type: 'test'
+  ...
+# Subtest: BB-46 Reviews are saved to the review file
+ok 47 - BB-46 Reviews are saved to the review file
+  ---
+  duration_ms: 0.508945
+  type: 'test'
+  ...
+# Subtest: BB-47 Evaluation results
+ok 48 - BB-47 Evaluation results
+  ---
+  duration_ms: 2.254558
+  type: 'test'
+  ...
+# Subtest: BB-48 F1 is unchanged by calibration
+ok 49 - BB-48 F1 is unchanged by calibration
+  ---
+  duration_ms: 1.822248
+  type: 'test'
+  ...
+# Subtest: BB-49 Plots
+ok 50 - BB-49 Plots
+  ---
+  duration_ms: 3.391354
+  type: 'test'
+  ...
+# Subtest: BB-50 Hard NEI error table
+ok 51 - BB-50 Hard NEI error table
+  ---
+  duration_ms: 2.556178
+  type: 'test'
+  ...
+# Subtest: BB-51 Reproduction and privacy reports
+ok 52 - BB-51 Reproduction and privacy reports
+  ---
+  duration_ms: 1.886654
+  type: 'test'
+  ...
+# Subtest: BB-52 Research package download
+ok 53 - BB-52 Research package download
+  ---
+  duration_ms: 2.621702
+  type: 'test'
+  ...
+# Subtest: BB-53 Pipeline status
+ok 54 - BB-53 Pipeline status
+  ---
+  duration_ms: 1.727959
+  type: 'test'
+  ...
+# Subtest: BB-54 Run with an unknown review policy
+ok 55 - BB-54 Run with an unknown review policy
+  ---
+  duration_ms: 2.381187
+  type: 'test'
+  ...
+# Subtest: BB-55 Start a run, reject a second run, reuse checkpoints
+ok 56 - BB-55 Start a run, reject a second run, reuse checkpoints
+  ---
+  duration_ms: 1020.046085
+  type: 'test'
+  ...
+# Evidence Aware NEI: http://127.0.0.1:4292
+# Subtest: BB-56 Evaluation before the pipeline has run
+ok 57 - BB-56 Evaluation before the pipeline has run
+  ---
+  duration_ms: 41.134541
+  type: 'test'
+  ...
+# Subtest: BB-57 Hard NEI review before candidates exist
+ok 58 - BB-57 Hard NEI review before candidates exist
+  ---
+  duration_ms: 16.369909
+  type: 'test'
+  ...
+# Subtest: BB-58 Prediction without a fitted temperature
+ok 59 - BB-58 Prediction without a fitted temperature
+  ---
+  duration_ms: 54.576655
+  type: 'test'
+  ...
+# Subtest: BB-59 Status and summary before the pipeline has run
+ok 60 - BB-59 Status and summary before the pipeline has run
+  ---
+  duration_ms: 16.138846
+  type: 'test'
+  ...
+# Subtest: BB-60 Default run waits for the human review
+ok 61 - BB-60 Default run waits for the human review
+  ---
+  duration_ms: 8600.279596
+  type: 'test'
+  ...
+# Subtest: BB-61 Partial review still waits
+ok 62 - BB-61 Partial review still waits
+  ---
+  duration_ms: 1906.662109
+  type: 'test'
+  ...
+# Subtest: BB-62 Complete review produces reviewed (non-provisional) results
+ok 63 - BB-62 Complete review produces reviewed (non-provisional) results
+  ---
+  duration_ms: 1546.222542
+  type: 'test'
+  ...
+# Evidence Aware NEI: http://127.0.0.1:4293
+# Subtest: WB-N01 auxiliary(): zero-denominator guards
+ok 64 - WB-N01 auxiliary(): zero-denominator guards
+  ---
+  duration_ms: 2.251865
+  type: 'test'
+  ...
+# Subtest: WB-N02 auxiliary(): negation flags
+ok 65 - WB-N02 auxiliary(): negation flags
+  ---
+  duration_ms: 0.571899
+  type: 'test'
+  ...
+# Subtest: WB-N03 auxiliary(): overlap ratios and shared numbers
+ok 66 - WB-N03 auxiliary(): overlap ratios and shared numbers
+  ---
+  duration_ms: 0.404025
+  type: 'test'
+  ...
+# Subtest: WB-N04 vectorize(): unknown words, empty text and normalisation
+ok 67 - WB-N04 vectorize(): unknown words, empty text and normalisation
+  ---
+  duration_ms: 1.813726
+  type: 'test'
+  ...
+# Subtest: WB-N05 vectorize(): token boundaries match Python
+ok 68 - WB-N05 vectorize(): token boundaries match Python
+  ---
+  duration_ms: 0.81497
+  type: 'test'
+  ...
+# Subtest: WB-N06 predict(): calibration decision
+ok 69 - WB-N06 predict(): calibration decision
+  ---
+  duration_ms: 1.869257
+  type: 'test'
+  ...
+# Subtest: WB-N07 predict(): result is the softmax of the returned logits
+ok 70 - WB-N07 predict(): result is the softmax of the returned logits
+  ---
+  duration_ms: 0.706942
+  type: 'test'
+  ...
+# Subtest: WB-N08 predict(): input with no known words
+ok 71 - WB-N08 predict(): input with no known words
+  ---
+  duration_ms: 0.490499
+  type: 'test'
+  ...
+# Subtest: WB-N09 Start-up with unreadable history and review files
+ok 72 - WB-N09 Start-up with unreadable history and review files
+  ---
+  duration_ms: 46.421309
+  type: 'test'
+  ...
+# Subtest: WB-N10 csv(): every formula prefix and quote doubling
+ok 73 - WB-N10 csv(): every formula prefix and quote doubling
+  ---
+  duration_ms: 51.270288
+  type: 'test'
+  ...
+# Subtest: WB-N11 Static files: HEAD branch and content types
+ok 74 - WB-N11 Static files: HEAD branch and content types
+  ---
+  duration_ms: 22.407323
+  type: 'test'
+  ...
+# Subtest: WB-N12 pageOf(): numeric edge values
+ok 75 - WB-N12 pageOf(): numeric edge values
+  ---
+  duration_ms: 22.790098
+  type: 'test'
+  ...
+# Subtest: WB-N13 Review list: show filter decision
+ok 76 - WB-N13 Review list: show filter decision
+  ---
+  duration_ms: 73.306314
+  type: 'test'
+  ...
+# ENOENT: no such file or directory, open '/tmp/nei-a3-t4ZCQo/data/split-manifest.json'
+# Subtest: WB-N14 Unexpected error becomes a generic HTTP 500
+ok 77 - WB-N14 Unexpected error becomes a generic HTTP 500
+  ---
+  duration_ms: 5.231481
+  type: 'test'
+  ...
+# Subtest: WB-N15 Pipeline job: interpreter cannot be started
+ok 78 - WB-N15 Pipeline job: interpreter cannot be started
+  ---
+  duration_ms: 2033.369427
+  type: 'test'
+  ...
+# Subtest: WB-N16 Pipeline job: run ends with a non-zero exit code
+ok 79 - WB-N16 Pipeline job: run ends with a non-zero exit code
+  ---
+  duration_ms: 296.955495
+  type: 'test'
+  ...
+# Subtest: WB-N17 Pipeline job: successful run after failures
+ok 80 - WB-N17 Pipeline job: successful run after failures
+  ---
+  duration_ms: 1598.086517
+  type: 'test'
+  ...
+# Subtest: WB-N18 POST guard order: origin, then content type, then route
+ok 81 - WB-N18 POST guard order: origin, then content type, then route
+  ---
+  duration_ms: 19.198703
+  type: 'test'
+  ...
+# Subtest: WB-N19 body(): size limit boundaries after the fix of D-02
+ok 82 - WB-N19 body(): size limit boundaries after the fix of D-02
+  ---
+  duration_ms: 32.195656
+  type: 'test'
+  ...
+# Subtest: WB-N20 Method check after the fix of D-01
+ok 83 - WB-N20 Method check after the fix of D-01
+  ---
+  duration_ms: 13.47078
+  type: 'test'
+  ...
+1..83
+# tests 83
+# suites 0
+# pass 83
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12518.247359

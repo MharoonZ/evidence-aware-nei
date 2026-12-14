@@ -1,0 +1,146 @@
+TAP version 13
+# Subtest: HTTP API integration
+    # Subtest: Loads the frontend with security headers
+    ok 1 - Loads the frontend with security headers
+      ---
+      duration_ms: 42.580019
+      type: 'test'
+      ...
+    # Subtest: Reports the trained model and all ten modules
+    ok 2 - Reports the trained model and all ten modules
+      ---
+      duration_ms: 7.08779
+      type: 'test'
+      ...
+    # Subtest: Paginates and filters dataset records
+    ok 3 - Paginates and filters dataset records
+      ---
+      duration_ms: 7.554648
+      type: 'test'
+      ...
+    # Subtest: Rejects invalid input, invalid JSON, wrong content type and cross-origin requests
+    ok 4 - Rejects invalid input, invalid JSON, wrong content type and cross-origin requests
+      ---
+      duration_ms: 14.306452
+      type: 'test'
+      ...
+    # Subtest: Examples are held-out validation pairs, never fit or final-test data
+    ok 5 - Examples are held-out validation pairs, never fit or final-test data
+      ---
+      duration_ms: 2.615989
+      type: 'test'
+      ...
+    # Subtest: Predicts, saves history and exports probabilities
+    ok 6 - Predicts, saves history and exports probabilities
+      ---
+      duration_ms: 11.030581
+      type: 'test'
+      ...
+    # Subtest: Lists the eleven pipeline stages with their checkpoints
+    ok 7 - Lists the eleven pipeline stages with their checkpoints
+      ---
+      duration_ms: 2.685547
+      type: 'test'
+      ...
+    # Subtest: Records two independent hard-NEI reviews per candidate
+    ok 8 - Records two independent hard-NEI reviews per candidate
+      ---
+      duration_ms: 26.792572
+      type: 'test'
+      ...
+    # Subtest: Serves the evaluation, plots and error table when the pipeline has produced them
+    ok 9 - Serves the evaluation, plots and error table when the pipeline has produced them
+      ---
+      duration_ms: 10.94988
+      type: 'test'
+      ...
+    # Subtest: Reports reproduction, recovery and the research package
+    ok 10 - Reports reproduction, recovery and the research package
+      ---
+      duration_ms: 5.704768
+      type: 'test'
+      ...
+    # Subtest: Provides the split manifest and explicit not-found errors
+    ok 11 - Provides the split manifest and explicit not-found errors
+      ---
+      duration_ms: 5.424576
+      type: 'test'
+      ...
+    1..11
+ok 1 - HTTP API integration
+  ---
+  duration_ms: 277.929547
+  type: 'test'
+  ...
+# Python/Node parity: 277 pairs; max probability difference 6.661338147750939e-16
+# Subtest: Portable Node inference matches Python probabilities for every saved validation pair
+ok 2 - Portable Node inference matches Python probabilities for every saved validation pair
+  ---
+  duration_ms: 38.006799
+  type: 'test'
+  ...
+# Subtest: Every claim and citation-connected group occurs in exactly one split
+ok 3 - Every claim and citation-connected group occurs in exactly one split
+  ---
+  duration_ms: 1.237204
+  type: 'test'
+  ...
+# Subtest: Easy NEI excludes all known evidence and cited papers; IDs and labels are preserved
+ok 4 - Easy NEI excludes all known evidence and cited papers; IDs and labels are preserved
+  ---
+  duration_ms: 4.938099
+  type: 'test'
+  ...
+# Subtest: Validation scores cover only model-validation pairs and all probabilities are valid
+ok 5 - Validation scores cover only model-validation pairs and all probabilities are valid
+  ---
+  duration_ms: 1.655644
+  type: 'test'
+  ...
+# Subtest: All ten modules are implemented and every pipeline stage belongs to one
+ok 6 - All ten modules are implemented and every pipeline stage belongs to one
+  ---
+  duration_ms: 0.891552
+  type: 'test'
+  ...
+# Subtest: Temperature scaling keeps the predicted label and softens confidence when T > 1
+ok 7 - Temperature scaling keeps the predicted label and softens confidence when T > 1
+  ---
+  duration_ms: 0.719325
+  type: 'test'
+  ...
+# Subtest: Saved final-test scores reproduce the reported metrics in Node
+ok 8 - Saved final-test scores reproduce the reported metrics in Node
+  ---
+  duration_ms: 1.965102
+  type: 'test'
+  ...
+# Subtest: Portable inference handles unseen words and Unicode without invalid probabilities
+ok 9 - Portable inference handles unseen words and Unicode without invalid probabilities
+  ---
+  duration_ms: 0.262684
+  type: 'test'
+  ...
+1..9
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 380.119501
+# start of coverage report
+# ----------------------------------------------------------------
+# file            | line % | branch % | funcs % | uncovered lines
+# ----------------------------------------------------------------
+# backend         |        |          |         | 
+#  inference.mjs  | 100.00 |    97.44 |  100.00 | 
+#  modules.mjs    | 100.00 |   100.00 |  100.00 | 
+# tests           |        |          |         | 
+#  api.test.mjs   |  99.26 |    88.89 |   92.11 | 126
+#  model.test.mjs | 100.00 |    96.30 |  100.00 | 
+# ----------------------------------------------------------------
+# all files       |  99.62 |    94.24 |   96.34 | 
+# ----------------------------------------------------------------
+# end of coverage report

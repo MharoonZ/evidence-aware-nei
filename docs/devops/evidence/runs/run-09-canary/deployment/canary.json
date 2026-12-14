@@ -1,0 +1,11 @@
+{
+  "anomalous": true,
+  "reasons": [
+    "candidate memory 95 MiB is 1.5 times the stable baseline 62 MiB"
+  ],
+  "flagged_share": 0.8,
+  "latency_ratio": 1.0122850122850122,
+  "memory_ratio": 1.5159945482241641,
+  "stable_samples": 20,
+  "candidate_samples": 20
+}

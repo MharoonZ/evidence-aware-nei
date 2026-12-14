@@ -1,0 +1,11 @@
+{
+  "anomalous": true,
+  "reasons": [
+    "70% of candidate samples flagged by IsolationForest and candidate memory 84 MiB is 1.29 times the stable baseline 65 MiB (+19 MiB)"
+  ],
+  "flagged_share": 0.7,
+  "latency_ratio": 1.0445151033386328,
+  "memory_ratio": 1.289361051666157,
+  "stable_samples": 20,
+  "candidate_samples": 20
+}

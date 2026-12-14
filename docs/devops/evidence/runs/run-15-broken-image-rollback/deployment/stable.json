@@ -1,0 +1,110 @@
+{
+  "container": "nei-stable",
+  "ready_s": 0.03,
+  "label": "SUPPORT",
+  "requests": 17338,
+  "samples": [
+    {
+      "latency_ms": 1.59,
+      "cpu_pct": 67.18,
+      "mem_mib": 39.03
+    },
+    {
+      "latency_ms": 2.07,
+      "cpu_pct": 85.7,
+      "mem_mib": 49.07
+    },
+    {
+      "latency_ms": 2.06,
+      "cpu_pct": 82.99,
+      "mem_mib": 62.89
+    },
+    {
+      "latency_ms": 2.05,
+      "cpu_pct": 85.5,
+      "mem_mib": 45.63
+    },
+    {
+      "latency_ms": 1.83,
+      "cpu_pct": 49.41,
+      "mem_mib": 65.22
+    },
+    {
+      "latency_ms": 1.84,
+      "cpu_pct": 79.93,
+      "mem_mib": 60.78
+    },
+    {
+      "latency_ms": 1.89,
+      "cpu_pct": 77.92,
+      "mem_mib": 73.26
+    },
+    {
+      "latency_ms": 1.85,
+      "cpu_pct": 85.7,
+      "mem_mib": 77.04
+    },
+    {
+      "latency_ms": 1.86,
+      "cpu_pct": 78.45,
+      "mem_mib": 66.46
+    },
+    {
+      "latency_ms": 1.82,
+      "cpu_pct": 70.57,
+      "mem_mib": 73.49
+    },
+    {
+      "latency_ms": 1.77,
+      "cpu_pct": 49.37,
+      "mem_mib": 70.15
+    },
+    {
+      "latency_ms": 1.75,
+      "cpu_pct": 79.72,
+      "mem_mib": 62.37
+    },
+    {
+      "latency_ms": 1.76,
+      "cpu_pct": 58.86,
+      "mem_mib": 67.25
+    },
+    {
+      "latency_ms": 1.76,
+      "cpu_pct": 47.28,
+      "mem_mib": 59.86
+    },
+    {
+      "latency_ms": 1.75,
+      "cpu_pct": 78.02,
+      "mem_mib": 64.12
+    },
+    {
+      "latency_ms": 1.78,
+      "cpu_pct": 78.28,
+      "mem_mib": 67.78
+    },
+    {
+      "latency_ms": 1.8,
+      "cpu_pct": 60.93,
+      "mem_mib": 63.7
+    },
+    {
+      "latency_ms": 1.76,
+      "cpu_pct": 71.2,
+      "mem_mib": 67.07
+    },
+    {
+      "latency_ms": 1.78,
+      "cpu_pct": 84.05,
+      "mem_mib": 69.06
+    },
+    {
+      "latency_ms": 1.78,
+      "cpu_pct": 82.0,
+      "mem_mib": 63.42
+    }
+  ],
+  "median_latency_ms": 1.79,
+  "median_mem_mib": 64.67
+}

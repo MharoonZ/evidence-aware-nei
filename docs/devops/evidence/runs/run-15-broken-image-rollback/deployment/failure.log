@@ -1,0 +1,18 @@
+health check failed: container nei-candidate is not running (status=exited 1); it exited with code 1 before the health check passed
+node:internal/fs/promises:639
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/app/artifacts/model.json'
+    at async open (node:internal/fs/promises:639:25)
+    at async readFile (node:internal/fs/promises:1252:14)
+    at async readJSON (file:///app/backend/server.mjs:16:36)
+    at async loadArtifacts (file:///app/backend/server.mjs:22:8)
+    at async file:///app/backend/server.mjs:25:1 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/app/artifacts/model.json'
+}
+
+Node.js v22.24.0
