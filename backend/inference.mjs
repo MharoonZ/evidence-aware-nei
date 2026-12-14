@@ -22,7 +22,7 @@ export function vectorize(text,model) {
   for(const [id,n] of counts) counts.set(id,n/norm);
   return counts;
 }
-const softmax=(logits,t=1)=>{const scaled=logits.map(x=>x/t),max=Math.max(...scaled),exp=scaled.map(x=>Math.exp(x-max)),sum=exp.reduce((a,b)=>a+b,0);return exp.map(x=>x/sum);};
+const softmax=(logits,t=1)=>{const scaled=logits.map(x=>x*t),max=Math.max(...scaled),exp=scaled.map(x=>Math.exp(x-max)),sum=exp.reduce((a,b)=>a+b,0);return exp.map(x=>x/sum);};
 // temperature: the value fitted in P09. When given, the reported probabilities are calibrated.
 export function predict(model,claim,evidence,temperature=null) {
   const started=performance.now(),c=vectorize(claim,model),e=vectorize(evidence,model),n=model.idf.length;
