@@ -249,6 +249,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      issues: write
     env:
       IMAGE: ${{ needs.build.outputs.image }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -325,7 +326,7 @@ jobs:
           cat ci-out/deploy/candidate.log ci-out/deploy/canary.log ci-out/deploy/candidate-container.log > ci-out/deploy/failure.log 2>/dev/null || true
           {
             echo "## Deployment: rolled back automatically"; echo
-            echo "The candidate \`${GITHUB_SHA::7}\` was stopped and was **not** promoted."
+            echo "The candidate \`${GITHUB_SHA::7}\` (branch \`$GITHUB_REF_NAME\`) was stopped and was **not** promoted."
             if [ "${{ steps.stable.outputs.exists }}" = "true" ]; then
               code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/health)
               echo "The stable version (\`${{ steps.stable.outputs.previous }}\`) stayed in service the whole time; its health check after the rollback returned HTTP $code."
@@ -333,8 +334,18 @@ jobs:
               echo "There is no stable version to fall back to (first deployment)."
             fi
             echo; cat ci-out/deploy/canary.md 2>/dev/null || true; echo
-          } >> "$GITHUB_STEP_SUMMARY"
-          python ci/triage.py ci-out/deploy/failure.log ci-out/deploy --context "deployment of ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
+            python ci/triage.py ci-out/deploy/failure.log ci-out/deploy --context "deployment of ${GITHUB_SHA::7}"
+            echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > ci-out/deploy/rollback.md
+          cat ci-out/deploy/rollback.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an incident issue with the diagnosis
+        if: steps.decide.outputs.action == 'rollback'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          category=$(python -c "import json;print(json.load(open('ci-out/deploy/triage.json'))['category'])" 2>/dev/null || echo unknown)
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Deployment of ${GITHUB_SHA::7} ($GITHUB_REF_NAME) rolled back: $category" --body-file ci-out/deploy/rollback.md
       - uses: actions/upload-artifact@v7
         if: always()
         with:
