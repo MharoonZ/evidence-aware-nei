@@ -51,6 +51,9 @@ async function pipelineState(){
 }
 async function executionLog(limit){try{const lines=(await readFile(file('artifacts/pipeline/execution-log.jsonl'),'utf8')).trim().split('\n');return lines.slice(-limit).map(l=>JSON.parse(l)).reverse();}catch{return [];}}
 
+// Keep the whole SciFact corpus parsed in memory so that documents can be looked up quickly.
+let corpusCache=[];
+try{corpusCache=(await readFile(file('data/raw/corpus.jsonl'),'utf8')).split('\n').filter(Boolean).map(l=>JSON.parse(l));}catch{}
 const port=Number(process.env.PORT||4173);
 const json=(res,code,value)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
 const fail=(status,message)=>{const e=new Error(message);e.status=status;return e;};
