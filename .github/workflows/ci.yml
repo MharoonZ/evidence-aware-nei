@@ -275,7 +275,7 @@ jobs:
             docker run -d --name nei-stable -p 4173:4173 "$IMAGE:stable"
             python ci/smoke.py http://127.0.0.1:4173 nei-stable ci-out/deploy/stable.json | tee ci-out/deploy/stable.log
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "previous=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE:stable")" >> "$GITHUB_OUTPUT"
+            echo "previous=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE:stable" | cut -c1-7)" >> "$GITHUB_OUTPUT"
           else
             echo "No stable image yet: this is the first deployment." | tee ci-out/deploy/stable.log
             echo "exists=false" >> "$GITHUB_OUTPUT"
@@ -332,7 +332,7 @@ jobs:
             else
               echo "There is no stable version to fall back to (first deployment)."
             fi
-            echo; cat ci-out/deploy/canary.md 2>/dev/null; echo
+            echo; cat ci-out/deploy/canary.md 2>/dev/null || true; echo
           } >> "$GITHUB_STEP_SUMMARY"
           python ci/triage.py ci-out/deploy/failure.log ci-out/deploy --context "deployment of ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
@@ -368,6 +368,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-lock.txt
       - run: pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2
+      - name: Get the test logs that the test job saved
+        uses: actions/download-artifact@v8
+        continue-on-error: true   # absent if the failure happened before any test ran
+        with:
+          name: test-logs
+          path: ci-out/failed/test-logs
       - name: Collect the logs of the failed jobs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -377,7 +383,8 @@ jobs:
             --jq '.jobs[] | select(.conclusion=="failure") | "\(.id) \(.name)"' > ci-out/failed/jobs.txt
           while read -r id name; do
             echo "failed job: $name"
-            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "ci-out/failed/$id.log" || true
+            # Not available for every job while the run is still in progress; the artifact above covers the tests.
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "ci-out/failed/$id.log" 2>/dev/null || rm -f "ci-out/failed/$id.log"
           done < ci-out/failed/jobs.txt
       - name: Classify the failure and recommend a recovery
         env:
