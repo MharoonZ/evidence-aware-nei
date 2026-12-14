@@ -15,3 +15,4 @@ node_modules
 *.html
 *.md
 artifacts/workbench-history.json
+artifacts/model.json
