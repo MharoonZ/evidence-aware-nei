@@ -4,8 +4,8 @@
 
 1. Waits until GET /api/health answers, and stops early if the container has exited.
 2. Smoke test: health, summary, the home page and one prediction with a known claim.
-3. Load: <batches> batches of 5 predictions. For each batch one sample is stored: median
-   latency, and the CPU and memory of the container reported by "docker stats".
+3. Load: <batches> batches of predictions. Each batch lasts as long as one "docker stats"
+   reading (at least 5 requests) and gives one sample: median latency, CPU and memory.
 Exit code 0 = healthy; 1 = failed (the reason is printed on a line that starts with
 "health check failed" or "smoke test failed", which the triage step reads).
 Standard library only.
@@ -14,6 +14,7 @@ import json
 import statistics
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -87,21 +88,25 @@ def main():
         fail(f"smoke test failed: prediction label missing or probabilities sum to {total}")
     print(f"smoke test passed: label {prediction['label']}, probabilities sum to {total:.6f}")
 
-    samples = []
+    samples, sent = [], 0
     for _ in range(batches):
-        latencies = []
-        for _ in range(5):
+        latencies, reading = [], {}
+        sampler = threading.Thread(target=lambda: reading.update(value=stats(name)))
+        sampler.start()  # "docker stats" takes about two seconds; requests are sent while it measures
+        while sampler.is_alive() or len(latencies) < 5:
             status, _, ms = call(base + "/api/predict", {"claim": CLAIM, "evidence": EVIDENCE})
             if status != 200:
                 fail(f"smoke test failed: /api/predict returned {status} under load")
             latencies.append(ms)
-        cpu, memory = stats(name)
+        sampler.join()
+        cpu, memory = reading["value"]
+        sent += len(latencies)
         samples.append({"latency_ms": round(statistics.median(latencies), 2), "cpu_pct": cpu, "mem_mib": round(memory, 2)})
-    result = {"container": name, "ready_s": round(ready, 2), "label": prediction["label"], "requests": batches * 5, "samples": samples,
+    result = {"container": name, "ready_s": round(ready, 2), "label": prediction["label"], "requests": sent, "samples": samples,
               "median_latency_ms": statistics.median(s["latency_ms"] for s in samples), "median_mem_mib": statistics.median(s["mem_mib"] for s in samples)}
     with open(output, "w", encoding="utf8") as handle:
         json.dump(result, handle, indent=2)
-    print(f"load: {batches * 5} predictions, median latency {result['median_latency_ms']:.1f} ms, median memory {result['median_mem_mib']:.1f} MiB")
+    print(f"load: {sent} predictions, median latency {result['median_latency_ms']:.1f} ms, median memory {result['median_mem_mib']:.1f} MiB")
 
 
 if __name__ == "__main__":
