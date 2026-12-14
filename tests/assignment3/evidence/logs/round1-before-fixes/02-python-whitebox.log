@@ -1,0 +1,40 @@
+# 02-python-whitebox
+# started 2026-12-13 15:53:17
+# command: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe -m coverage run --branch --source=pipeline --data-file=C:\Users\Admin\Downloads\Evidence-Aware-NEI-Complete-Project\evidence-aware-nei\tests\assignment3\evidence\logs\round1-before-fixes\python.coverage tests/assignment3/wb_python.py
+
+PASS  WB-P01  softmax(): temperature and numerical stability
+PASS  WB-P02  nll(): clip branch for a zero probability
+PASS  WB-P03  per_class(): the three zero-denominator branches
+PASS  WB-P04  reliability_bins(): bin edges
+PASS  WB-P05  expected_calibration_error() and brier_score(): hand-computed values
+PASS  WB-P06  brier_score(): range limits
+PASS  WB-P07  metric_table(): 16 rows and the calibrated / uncalibrated branch
+PASS  WB-P08  unpack(): labels follow the file's class order
+PASS  WB-P09  auxiliary(): Python features equal the JavaScript features
+PASS  WB-P10  ArtifactStore.verify(): all five outcomes
+PASS  WB-P11  ArtifactStore: publish, manifest reload and fingerprint
+PASS  WB-P12  CheckpointManager.can_skip(): every decision outcome
+PASS  WB-P13  mark_stale() and restore(): status transitions
+PASS  WB-P14  complete() refuses an unverifiable output; run_id isolation; execution counter
+PASS  WB-P15  run(): execute path, then skip path
+PASS  WB-P16  run(): failure halts every later stage
+PASS  WB-P17  run(): waiting stage blocks only its dependants
+PASS  WB-P18  run(fail_at): interruption before the checkpoint, then resume
+PASS  WB-P19  run(force): forced stage, stale marking and restore
+PASS  WB-P20  run(until) and invalid stage names
+PASS  WB-P21  run(): changed configuration, damaged output and deleted output
+PASS  WB-P22  load_config(), real stage graph and status()
+PASS  WB-P23  replay(): tolerance boundary
+PASS  WB-P24  replay(): missing and unknown original values
+PASS  WB-P25  latest_reviews(): filtering and 'latest wins'
+PASS  WB-P26  cohen_kappa(): three paths
+PASS  WB-P27  P05 run(): provisional branch and its coverage threshold
+PASS  WB-P28  P05 run(): two-reviewer branch - waiting, acceptance rule and aliases
+PASS  WB-P29  P09 run(): the two data-isolation guards
+PASS  WB-P30  P09 run(): fitted temperature against a known optimum and the search bounds
+PASS  WB-P32  P01 run(): label mapping, skipped evidence and the three input guards
+PASS  WB-P31  P11 scan(): every pattern, the forbidden-name branch and the public-address branch
+
+whitebox-python: 32 passed, 0 failed
+
+# exit code: 0

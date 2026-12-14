@@ -1,0 +1,3 @@
+# before-fix: 400 atomic writes while a second process reads the same file every 5 ms
+writer: 337 of 400 writes succeeded in 4.4 s; writer errors {"PermissionError: [WinError 5] Access is denied: 'C:": 63}
+reader: 769 reads returned complete JSON; reader errors {}

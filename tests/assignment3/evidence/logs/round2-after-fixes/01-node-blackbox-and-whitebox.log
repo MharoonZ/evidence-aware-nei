@@ -1,0 +1,132 @@
+# 01-node-blackbox-and-whitebox
+# started 2026-12-13 15:58:05
+# command: node --test --test-reporter=spec --experimental-test-coverage --test-coverage-include=backend/** tests/assignment3/bb_api.mjs tests/assignment3/bb_api_empty.mjs tests/assignment3/wb_node.mjs
+
+Evidence Aware NEI: http://127.0.0.1:4291
+✔ BB-01 Health check (97.1563ms)
+✔ BB-02 Home page and security headers (12.7364ms)
+✔ BB-03 Unknown page (7.862ms)
+✔ BB-04 Unknown API route (7.3999ms)
+✔ BB-05 Path traversal outside the frontend folder (21.3148ms)
+✔ BB-06 Unsupported method on a page (7.4194ms)
+✔ BB-07 Unsupported method on an existing API route (13.3713ms)
+✔ BB-08 Dataset default page (8.2433ms)
+✔ BB-09 Filter by label (40.7367ms)
+✔ BB-10 Combined split and label filter (8.0302ms)
+✔ BB-11 Search is case-insensitive (22.1795ms)
+✔ BB-12 Search with no match (8.5693ms)
+✔ BB-13 Page number boundaries (32.7182ms)
+✔ BB-14 Unknown label value (6.781ms)
+✔ BB-15 Very long search text (10.4861ms)
+✔ BB-16 Split manifest (15.6951ms)
+✔ BB-17 Examples come from validation data only (7.637ms)
+✔ BB-18 Valid prediction (27.4475ms)
+✔ BB-19 Claim length boundaries (28.6737ms)
+✔ BB-20 Evidence length boundaries (29.2568ms)
+✔ BB-21 Whitespace does not count towards the minimum length (7.4292ms)
+✔ BB-22 Missing and wrongly typed fields (33.1773ms)
+✔ BB-23 Malformed JSON body (6.7558ms)
+✔ BB-24 Wrong content type (6.2017ms)
+✔ BB-25 Cross-origin request (14.8671ms)
+✔ BB-26 Oversized request body (9.6519ms)
+✔ BB-27 Evidence at the character limit in a non-Latin script (28.2417ms)
+✔ BB-28 Text the model has no vocabulary for (11.5794ms)
+✔ BB-29 Same input gives the same output (21.9437ms)
+✔ BB-30 Validation examples are predicted as recorded by training (33.9788ms)
+✔ BB-31 History is newest first and saved to disk (43.9733ms)
+✔ BB-32 CSV export (23.0403ms)
+✔ BB-33 Spreadsheet formula injection in the export (16.8856ms)
+✔ BB-34 History keeps at most 500 predictions (5520.9435ms)
+✔ BB-77 1,000 predictions within the time limit (14625.6939ms)
+✔ BB-35 Project summary (12.9864ms)
+✔ BB-36 Module list (3.587ms)
+✔ BB-37 Candidate list (9.9557ms)
+✔ BB-38 First review of a candidate (10.496ms)
+✔ BB-39 A reviewer changes their own decision (18.2657ms)
+✔ BB-40 Second and third reviewer (24.3717ms)
+✔ BB-41 Reviewer name length boundaries (24.7376ms)
+✔ BB-42 Invalid decision values (8.4837ms)
+✔ BB-43 Unknown candidate (7.0346ms)
+✔ BB-44 Note longer than 500 characters (18.1843ms)
+✔ BB-45 To-do, done and closed lists per reviewer (20.2837ms)
+✔ BB-46 Reviews are saved to the review file (2.1727ms)
+✔ BB-47 Evaluation results (11.0026ms)
+✔ BB-48 F1 is unchanged by calibration (9.8291ms)
+✔ BB-49 Plots (12.5909ms)
+✔ BB-50 Hard NEI error table (7.5057ms)
+✔ BB-51 Reproduction and privacy reports (11.7033ms)
+✔ BB-52 Research package download (7.072ms)
+✔ BB-53 Pipeline status (8.0594ms)
+✔ BB-54 Run with an unknown review policy (9.152ms)
+✔ BB-55 Start a run, reject a second run, reuse checkpoints (5190.8554ms)
+Evidence Aware NEI: http://127.0.0.1:4292
+✔ BB-56 Evaluation before the pipeline has run (108.1496ms)
+✔ BB-57 Hard NEI review before candidates exist (26.3174ms)
+✔ BB-58 Prediction without a fitted temperature (44.709ms)
+✔ BB-59 Status and summary before the pipeline has run (16.6444ms)
+✔ BB-60 Default run waits for the human review (10895.8088ms)
+✔ BB-61 Partial review still waits (10246.3876ms)
+✔ BB-62 Complete review produces reviewed (non-provisional) results (6766.0487ms)
+Evidence Aware NEI: http://127.0.0.1:4293
+✔ WB-N01 auxiliary(): zero-denominator guards (9.8125ms)
+✔ WB-N02 auxiliary(): negation flags (2.7225ms)
+✔ WB-N03 auxiliary(): overlap ratios and shared numbers (2.6338ms)
+✔ WB-N04 vectorize(): unknown words, empty text and normalisation (5.7545ms)
+✔ WB-N05 vectorize(): token boundaries match Python (2.2865ms)
+✔ WB-N06 predict(): calibration decision (5.112ms)
+✔ WB-N07 predict(): result is the softmax of the returned logits (2.8025ms)
+✔ WB-N08 predict(): input with no known words (2.1873ms)
+✔ WB-N09 Start-up with unreadable history and review files (150.7162ms)
+✔ WB-N10 csv(): every formula prefix and quote doubling (105.1561ms)
+✔ WB-N11 Static files: HEAD branch and content types (37.5869ms)
+✔ WB-N12 pageOf(): numeric edge values (25.4386ms)
+✔ WB-N13 Review list: show filter decision (80.5349ms)
+ENOENT: no such file or directory, open 'C:\Users\Admin\AppData\Local\Temp\nei-a3-uJHKxR\data\split-manifest.json'
+✔ WB-N14 Unexpected error becomes a generic HTTP 500 (10.52ms)
+✔ WB-N15 Pipeline job: interpreter cannot be started (2049.0402ms)
+✔ WB-N16 Pipeline job: run ends with a non-zero exit code (311.7219ms)
+✔ WB-N17 Pipeline job: successful run after failures (7279.4526ms)
+✔ WB-N18 POST guard order: origin, then content type, then route (27.6395ms)
+✔ WB-N19 body(): size limit boundaries after the fix of D-02 (38.1324ms)
+✖ WB-N20 Method check after the fix of D-01 (6004.7466ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 82
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28669.4745
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------
+ℹ backend        |        |          |         | 
+ℹ  inference.mjs | 100.00 |   100.00 |  100.00 | 
+ℹ  modules.mjs   | 100.00 |   100.00 |  100.00 | 
+ℹ  server.mjs    | 100.00 |    95.28 |   96.08 | 
+ℹ ---------------------------------------------------------------
+ℹ all files      | 100.00 |    95.93 |   97.01 | 
+ℹ ---------------------------------------------------------------
+ℹ end of coverage report
+
+✖ failing tests:
+
+test at tests\assignment3\harness.mjs:26:22
+✖ WB-N20 Method check after the fix of D-01 (6004.7466ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:13510:13
+      at async call (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:45:18)
+      at async file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/wb_node.mjs:84:273
+      at async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    [cause]: Error: read ECONNRESET
+        at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+      errno: -4077,
+      code: 'ECONNRESET',
+      syscall: 'read'
+    }
+  }
+
+# exit code: 1

@@ -1,0 +1,23 @@
+# 06-cli-blackbox
+# started 2026-12-13 16:15:15
+# command: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe tests/assignment3/bb_cli.py
+
+PASS  BB-63  status command
+PASS  BB-64  replay command (NFR-01 acceptance test)
+PASS  BB-65  replay detects a changed result
+PASS  BB-66  replay with a missing bundle file
+PASS  BB-67  replay with an unreadable or incomplete bundle
+FAIL  BB-78  replay with a complete bundle whose contents are damaged
+PASS  BB-68  run with unknown stage names
+PASS  BB-69  Invalid command-line usage
+PASS  BB-70  run on a complete workspace reuses every checkpoint
+PASS  BB-71  Default policy waits for the human review, and the provisional run can be restored
+PASS  BB-72  recovery-test command (NFR-02 acceptance test)
+PASS  BB-73  Partial run from raw data with --until
+PASS  BB-74  Damaged raw data file
+PASS  BB-75  resource-trial command
+PASS  BB-76  Altered raw data that is still valid JSON
+
+blackbox-cli: 14 passed, 1 failed (BB-78)
+
+# exit code: 1

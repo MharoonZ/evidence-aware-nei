@@ -1,0 +1,43 @@
+name: CodeQL security analysis
+
+# Semantic code analysis by GitHub CodeQL for the two languages of the project.
+# Findings appear under Security > Code scanning and as annotations on pull requests.
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', 'frontend/**', 'pipeline/**', 'scripts/**', 'ci/**', '.github/workflows/**']
+  pull_request:
+    paths: ['backend/**', 'frontend/**', 'pipeline/**', 'scripts/**', 'ci/**', '.github/workflows/**']
+  schedule:
+    - cron: '30 2 * * 1'   # Mondays 02:30 UTC, to catch newly published query updates
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+          config: |
+            paths-ignore:
+              - tests/assignment3/evidence
+              - dist
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

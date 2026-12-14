@@ -1,0 +1,113 @@
+# 01-node-blackbox-and-whitebox
+# started 2026-12-13 16:21:45
+# command: node --test --test-reporter=spec --experimental-test-coverage --test-coverage-include=backend/** tests/assignment3/bb_api.mjs tests/assignment3/bb_api_empty.mjs tests/assignment3/wb_node.mjs
+
+Evidence Aware NEI: http://127.0.0.1:4291
+✔ BB-01 Health check (75.159ms)
+✔ BB-02 Home page and security headers (8.8713ms)
+✔ BB-03 Unknown page (9.9407ms)
+✔ BB-04 Unknown API route (11.413ms)
+✔ BB-05 Path traversal outside the frontend folder (16.596ms)
+✔ BB-06 Unsupported method on a page (6.4293ms)
+✔ BB-07 Unsupported method on an existing API route (10.6066ms)
+✔ BB-08 Dataset default page (7.4496ms)
+✔ BB-09 Filter by label (25.2398ms)
+✔ BB-10 Combined split and label filter (20.9044ms)
+✔ BB-11 Search is case-insensitive (21.9791ms)
+✔ BB-12 Search with no match (8.6791ms)
+✔ BB-13 Page number boundaries (33.4884ms)
+✔ BB-14 Unknown label value (8.5403ms)
+✔ BB-15 Very long search text (8.7795ms)
+✔ BB-16 Split manifest (13.1025ms)
+✔ BB-17 Examples come from validation data only (5.6174ms)
+✔ BB-18 Valid prediction (20.09ms)
+✔ BB-19 Claim length boundaries (21.085ms)
+✔ BB-20 Evidence length boundaries (19.0519ms)
+✔ BB-21 Whitespace does not count towards the minimum length (4.3639ms)
+✔ BB-22 Missing and wrongly typed fields (21.7947ms)
+✔ BB-23 Malformed JSON body (5.2418ms)
+✔ BB-24 Wrong content type (3.9092ms)
+✔ BB-25 Cross-origin request (10.3931ms)
+✔ BB-26 Oversized request body (9.1656ms)
+✔ BB-27 Evidence at the character limit in a non-Latin script (18.3505ms)
+✔ BB-28 Text the model has no vocabulary for (7.2814ms)
+✔ BB-29 Same input gives the same output (16.1715ms)
+✔ BB-30 Validation examples are predicted as recorded by training (24.1401ms)
+✔ BB-31 History is newest first and saved to disk (18.9108ms)
+✔ BB-32 CSV export (14.364ms)
+✔ BB-33 Spreadsheet formula injection in the export (12.2954ms)
+✔ BB-34 History keeps at most 500 predictions (6219.1703ms)
+✔ BB-77 1,000 predictions within the time limit (20783.0058ms)
+✔ BB-35 Project summary (18.2122ms)
+✔ BB-36 Module list (4.8113ms)
+✔ BB-37 Candidate list (13.7851ms)
+✔ BB-38 First review of a candidate (15.9813ms)
+✔ BB-39 A reviewer changes their own decision (35.4246ms)
+✔ BB-40 Second and third reviewer (48.5295ms)
+✔ BB-41 Reviewer name length boundaries (38.566ms)
+✔ BB-42 Invalid decision values (11.7617ms)
+✔ BB-43 Unknown candidate (11.2137ms)
+✔ BB-44 Note longer than 500 characters (26.358ms)
+✔ BB-45 To-do, done and closed lists per reviewer (35.4454ms)
+✔ BB-46 Reviews are saved to the review file (10.4765ms)
+✔ BB-47 Evaluation results (21.9812ms)
+✔ BB-48 F1 is unchanged by calibration (21.7794ms)
+✔ BB-49 Plots (20.1301ms)
+✔ BB-50 Hard NEI error table (15.4157ms)
+✔ BB-51 Reproduction and privacy reports (20.3015ms)
+✔ BB-52 Research package download (11.5914ms)
+✔ BB-53 Pipeline status (12.5675ms)
+✔ BB-54 Run with an unknown review policy (13.3633ms)
+✔ BB-55 Start a run, reject a second run, reuse checkpoints (7779.3731ms)
+Evidence Aware NEI: http://127.0.0.1:4292
+✔ BB-56 Evaluation before the pipeline has run (102.0641ms)
+✔ BB-57 Hard NEI review before candidates exist (23.7155ms)
+✔ BB-58 Prediction without a fitted temperature (38.8028ms)
+✔ BB-59 Status and summary before the pipeline has run (17.3295ms)
+✔ BB-60 Default run waits for the human review (13592.0164ms)
+✔ BB-61 Partial review still waits (14350.5796ms)
+✔ BB-62 Complete review produces reviewed (non-provisional) results (9394.4624ms)
+Evidence Aware NEI: http://127.0.0.1:4293
+✔ WB-N01 auxiliary(): zero-denominator guards (5.9419ms)
+✔ WB-N02 auxiliary(): negation flags (1.5541ms)
+✔ WB-N03 auxiliary(): overlap ratios and shared numbers (1.503ms)
+✔ WB-N04 vectorize(): unknown words, empty text and normalisation (4.0813ms)
+✔ WB-N05 vectorize(): token boundaries match Python (1.8188ms)
+✔ WB-N06 predict(): calibration decision (3.1516ms)
+✔ WB-N07 predict(): result is the softmax of the returned logits (1.56ms)
+✔ WB-N08 predict(): input with no known words (1.3288ms)
+✔ WB-N09 Start-up with unreadable history and review files (117.2033ms)
+✔ WB-N10 csv(): every formula prefix and quote doubling (83.6959ms)
+✔ WB-N11 Static files: HEAD branch and content types (35.0048ms)
+✔ WB-N12 pageOf(): numeric edge values (14.9543ms)
+✔ WB-N13 Review list: show filter decision (61.711ms)
+ENOENT: no such file or directory, open 'C:\Users\Admin\AppData\Local\Temp\nei-a3-1RxqQk\data\split-manifest.json'
+✔ WB-N14 Unexpected error becomes a generic HTTP 500 (7.8131ms)
+✔ WB-N15 Pipeline job: interpreter cannot be started (2042.5145ms)
+✔ WB-N16 Pipeline job: run ends with a non-zero exit code (298.8169ms)
+✔ WB-N17 Pipeline job: successful run after failures (11508.5165ms)
+✔ WB-N18 POST guard order: origin, then content type, then route (43.7848ms)
+✔ WB-N19 body(): size limit boundaries after the fix of D-02 (61.0685ms)
+✔ WB-N20 Method check after the fix of D-01 (35.6611ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38054.7587
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------
+ℹ backend        |        |          |         | 
+ℹ  inference.mjs | 100.00 |   100.00 |  100.00 | 
+ℹ  modules.mjs   | 100.00 |   100.00 |  100.00 | 
+ℹ  server.mjs    | 100.00 |    95.72 |   96.08 | 
+ℹ ---------------------------------------------------------------
+ℹ all files      | 100.00 |    96.31 |   97.01 | 
+ℹ ---------------------------------------------------------------
+ℹ end of coverage report
+
+# exit code: 0

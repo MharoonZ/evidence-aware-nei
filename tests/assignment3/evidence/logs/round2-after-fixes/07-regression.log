@@ -1,0 +1,29 @@
+# 07-regression
+# started 2026-12-13 16:00:29
+# command: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe tests/assignment3/regression.py
+
+PASS  RG-01  Existing automated suite still passes
+PASS  RG-02  Prepared data and model are byte-identical to the pre-refactor baseline
+PASS  RG-03  A fresh run from raw data reproduces the baseline
+PASS  RG-04  Legacy check still passes: Loads the live frontend and security headers
+PASS  RG-05  Legacy check still passes: Paginates and filters actual dataset records
+PASS  RG-06  Legacy check still passes: Rejects invalid input, invalid JSON and cross-origin train
+PASS  RG-07  Legacy check still passes: Provides grouped manifest and explicit not-found errors
+PASS  RG-08  Legacy check still passes: Portable Node inference matches Python probabilities for e
+PASS  RG-09  Legacy check still passes: Every claim and citation-connected group occurs in exactly
+PASS  RG-10  Legacy check still passes: Easy NEI excludes all known evidence and cited papers; IDs
+PASS  RG-11  Legacy check still passes: Portable inference handles unseen words and Unicode withou
+PASS  RG-12  Legacy check made obsolete on purpose: Reports a real trained model and honest 40% 
+PASS  RG-13  Legacy check made obsolete on purpose: Infers, persists history and exports actual 
+PASS  RG-14  Legacy check made obsolete on purpose: Final-test/calibration data remain unscored 
+PASS  RG-15  Legacy check made obsolete on purpose: 40% scope is exactly four implemented module
+PASS  RG-16  The nine routes of the 40% version still answer
+PASS  RG-17  Removed training routes stay removed
+PASS  RG-18  History saved by the 40% version is still readable and exportable
+PASS  RG-19  Summary fields used by the original overview page
+PASS  RG-20  Build script still produces the static report and dist folder
+PASS  RG-21  Release ZIP contents after the packaging change
+
+regression: 21 passed, 0 failed
+
+# exit code: 0

@@ -1,0 +1,33 @@
+# 03-python-whitebox-coverage
+# started 2026-12-13 16:14:38
+# command: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe -m coverage report -m --data-file=C:\Users\Admin\Downloads\Evidence-Aware-NEI-Complete-Project\evidence-aware-nei\tests\assignment3\evidence\logs\round3-after-second-fix\python.coverage
+
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+pipeline\__init__.py                         0      0      0      0   100%
+pipeline\__main__.py                        84     84     24      0     0%   12-116
+pipeline\checkpoints.py                     71      0     28      0   100%
+pipeline\common.py                          45      6      2      0    87%   22, 72-76
+pipeline\controller.py                     119      1     28      0    99%   34
+pipeline\evaluator.py                       67      0     12      0   100%
+pipeline\plots.py                          116    101     42      0     9%   18, 23-31, 35-40, 45-60, 65-88, 93-120, 125-155
+pipeline\recovery.py                        39     39      4      0     0%   8-73
+pipeline\resource_trial.py                  42     42     12      0     0%   6-65
+pipeline\stages\__init__.py                  2      0      0      0   100%
+pipeline\stages\p01_import.py               45      0     16      0   100%
+pipeline\stages\p02_splits.py               58     45     20      0    17%   19, 23-86
+pipeline\stages\p03_easy_nei.py             58     44     18      0    18%   22, 26-90
+pipeline\stages\p04_hard_candidates.py      57     46     20      0    14%   21, 26-39, 43-91
+pipeline\stages\p05_review.py               61      0     20      0   100%
+pipeline\stages\p06_freeze.py               39     23      4      0    37%   30, 34-82
+pipeline\stages\p07_train.py                61     35      6      0    39%   38, 42-112
+pipeline\stages\p08_score.py                41     26      8      0    31%   24, 28-60
+pipeline\stages\p09_calibrate.py            31      3      8      2    87%   23, 39, 42
+pipeline\stages\p10_evaluate.py             56     41      8      0    23%   22, 26-104
+pipeline\stages\p11_release.py              74     34     18      0    57%   48, 71-73, 93-148
+pipeline\store.py                           63      0     12      0   100%
+pipeline\validator.py                       21      0      4      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                     1250    570    314      2    52%
+
+# exit code: 0

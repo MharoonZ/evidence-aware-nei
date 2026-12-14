@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688 546" width="688" height="546" role="img">
+<title>Confidence histograms</title>
+<rect width="688" height="546" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Confidence histograms</text>
+<text x="24.0" y="49.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence is the probability of the predicted label. Provisional: hard NEI not yet human-reviewed.</text>
+<rect x="72" y="65" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="88.0" y="74.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Easy test</text>
+<rect x="182" y="65" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="198.0" y="74.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Hard test</text>
+<text x="72.0" y="92.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Easy test, before calibration</text>
+<line x1="72" y1="254.0" x2="322" y2="254.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="258.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0%</text>
+<line x1="72" y1="216.5" x2="322" y2="216.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="220.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">15%</text>
+<line x1="72" y1="179.0" x2="322" y2="179.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="183.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">30%</text>
+<line x1="72" y1="141.5" x2="322" y2="141.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="145.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">45%</text>
+<line x1="72" y1="104.0" x2="322" y2="104.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="108.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">60%</text>
+<text x="72.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="122.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="172.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="222.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="272.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="322.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="72" y1="254" x2="322" y2="254" stroke="#666666" stroke-width="1"/>
+<text x="197.0" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="36" y="179.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 36 179.0)">Share of pairs</text>
+<path d="M148.0,254.0 V253.9 Q148.0,250.9 151.0,250.9 H168.0 Q171.0,250.9 171.0,253.9 V254.0 Z" fill="#257de0"><title>Confidence 0.3 to 0.4: 3 pairs (1.2%)</title></path>
+<path d="M173.0,254.0 V251.9 Q173.0,248.9 176.0,248.9 H193.0 Q196.0,248.9 196.0,251.9 V254.0 Z" fill="#257de0"><title>Confidence 0.4 to 0.5: 5 pairs (2.0%)</title></path>
+<path d="M198.0,254.0 V235.5 Q198.0,232.5 201.0,232.5 H218.0 Q221.0,232.5 221.0,235.5 V254.0 Z" fill="#257de0"><title>Confidence 0.5 to 0.6: 21 pairs (8.6%)</title></path>
+<path d="M223.0,254.0 V237.5 Q223.0,234.5 226.0,234.5 H243.0 Q246.0,234.5 246.0,237.5 V254.0 Z" fill="#257de0"><title>Confidence 0.6 to 0.7: 19 pairs (7.8%)</title></path>
+<path d="M248.0,254.0 V224.2 Q248.0,221.2 251.0,221.2 H268.0 Q271.0,221.2 271.0,224.2 V254.0 Z" fill="#257de0"><title>Confidence 0.7 to 0.8: 32 pairs (13.1%)</title></path>
+<path d="M273.0,254.0 V215.0 Q273.0,212.0 276.0,212.0 H293.0 Q296.0,212.0 296.0,215.0 V254.0 Z" fill="#257de0"><title>Confidence 0.8 to 0.9: 41 pairs (16.8%)</title></path>
+<path d="M298.0,254.0 V131.0 Q298.0,128.0 301.0,128.0 H318.0 Q321.0,128.0 321.0,131.0 V254.0 Z" fill="#257de0"><title>Confidence 0.9 to 1.0: 123 pairs (50.4%)</title></path>
+<text x="80.0" y="118.0" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Mean confidence 0.833, accuracy 0.836</text>
+<text x="398.0" y="92.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Easy test, after calibration</text>
+<line x1="398" y1="254.0" x2="648" y2="254.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="258.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0%</text>
+<line x1="398" y1="216.5" x2="648" y2="216.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="220.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">15%</text>
+<line x1="398" y1="179.0" x2="648" y2="179.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="183.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">30%</text>
+<line x1="398" y1="141.5" x2="648" y2="141.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="145.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">45%</text>
+<line x1="398" y1="104.0" x2="648" y2="104.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="108.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">60%</text>
+<text x="398.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="448.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="498.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="548.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="598.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="648.0" y="269.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="398" y1="254" x2="648" y2="254" stroke="#666666" stroke-width="1"/>
+<text x="523.0" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="362" y="179.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 362 179.0)">Share of pairs</text>
+<path d="M474.0,254.0 V253.9 Q474.0,250.9 477.0,250.9 H494.0 Q497.0,250.9 497.0,253.9 V254.0 Z" fill="#257de0"><title>Confidence 0.3 to 0.4: 3 pairs (1.2%)</title></path>
+<path d="M499.0,254.0 V250.9 Q499.0,247.9 502.0,247.9 H519.0 Q522.0,247.9 522.0,250.9 V254.0 Z" fill="#257de0"><title>Confidence 0.4 to 0.5: 6 pairs (2.5%)</title></path>
+<path d="M524.0,254.0 V233.4 Q524.0,230.4 527.0,230.4 H544.0 Q547.0,230.4 547.0,233.4 V254.0 Z" fill="#257de0"><title>Confidence 0.5 to 0.6: 23 pairs (9.4%)</title></path>
+<path d="M549.0,254.0 V234.5 Q549.0,231.5 552.0,231.5 H569.0 Q572.0,231.5 572.0,234.5 V254.0 Z" fill="#257de0"><title>Confidence 0.6 to 0.7: 22 pairs (9.0%)</title></path>
+<path d="M574.0,254.0 V226.3 Q574.0,223.3 577.0,223.3 H594.0 Q597.0,223.3 597.0,226.3 V254.0 Z" fill="#257de0"><title>Confidence 0.7 to 0.8: 30 pairs (12.3%)</title></path>
+<path d="M599.0,254.0 V203.7 Q599.0,200.7 602.0,200.7 H619.0 Q622.0,200.7 622.0,203.7 V254.0 Z" fill="#257de0"><title>Confidence 0.8 to 0.9: 52 pairs (21.3%)</title></path>
+<path d="M624.0,254.0 V146.3 Q624.0,143.3 627.0,143.3 H644.0 Q647.0,143.3 647.0,146.3 V254.0 Z" fill="#257de0"><title>Confidence 0.9 to 1.0: 108 pairs (44.3%)</title></path>
+<text x="406.0" y="118.0" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Mean confidence 0.819, accuracy 0.836</text>
+<text x="72.0" y="334.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Hard test, before calibration</text>
+<line x1="72" y1="496.0" x2="322" y2="496.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="500.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0%</text>
+<line x1="72" y1="458.5" x2="322" y2="458.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="462.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">15%</text>
+<line x1="72" y1="421.0" x2="322" y2="421.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="425.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">30%</text>
+<line x1="72" y1="383.5" x2="322" y2="383.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="387.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">45%</text>
+<line x1="72" y1="346.0" x2="322" y2="346.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="350.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">60%</text>
+<text x="72.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="122.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="172.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="222.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="272.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="322.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="72" y1="496" x2="322" y2="496" stroke="#666666" stroke-width="1"/>
+<text x="197.0" y="528.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="36" y="421.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 36 421.0)">Share of pairs</text>
+<path d="M148.0,496.0 V494.9 Q148.0,491.9 151.0,491.9 H168.0 Q171.0,491.9 171.0,494.9 V496.0 Z" fill="#f47230"><title>Confidence 0.3 to 0.4: 4 pairs (1.6%)</title></path>
+<path d="M173.0,496.0 V478.5 Q173.0,475.5 176.0,475.5 H193.0 Q196.0,475.5 196.0,478.5 V496.0 Z" fill="#f47230"><title>Confidence 0.4 to 0.5: 20 pairs (8.2%)</title></path>
+<path d="M198.0,496.0 V449.8 Q198.0,446.8 201.0,446.8 H218.0 Q221.0,446.8 221.0,449.8 V496.0 Z" fill="#f47230"><title>Confidence 0.5 to 0.6: 48 pairs (19.7%)</title></path>
+<path d="M223.0,496.0 V466.2 Q223.0,463.2 226.0,463.2 H243.0 Q246.0,463.2 246.0,466.2 V496.0 Z" fill="#f47230"><title>Confidence 0.6 to 0.7: 32 pairs (13.1%)</title></path>
+<path d="M248.0,496.0 V448.8 Q248.0,445.8 251.0,445.8 H268.0 Q271.0,445.8 271.0,448.8 V496.0 Z" fill="#f47230"><title>Confidence 0.7 to 0.8: 49 pairs (20.1%)</title></path>
+<path d="M273.0,496.0 V442.6 Q273.0,439.6 276.0,439.6 H293.0 Q296.0,439.6 296.0,442.6 V496.0 Z" fill="#f47230"><title>Confidence 0.8 to 0.9: 55 pairs (22.5%)</title></path>
+<path d="M298.0,496.0 V462.1 Q298.0,459.1 301.0,459.1 H318.0 Q321.0,459.1 321.0,462.1 V496.0 Z" fill="#f47230"><title>Confidence 0.9 to 1.0: 36 pairs (14.8%)</title></path>
+<text x="80.0" y="360.0" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Mean confidence 0.719, accuracy 0.291</text>
+<text x="398.0" y="334.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Hard test, after calibration</text>
+<line x1="398" y1="496.0" x2="648" y2="496.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="500.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0%</text>
+<line x1="398" y1="458.5" x2="648" y2="458.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="462.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">15%</text>
+<line x1="398" y1="421.0" x2="648" y2="421.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="425.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">30%</text>
+<line x1="398" y1="383.5" x2="648" y2="383.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="387.5" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">45%</text>
+<line x1="398" y1="346.0" x2="648" y2="346.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="391.0" y="350.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">60%</text>
+<text x="398.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="448.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="498.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="548.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="598.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="648.0" y="511.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="398" y1="496" x2="648" y2="496" stroke="#666666" stroke-width="1"/>
+<text x="523.0" y="528.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="362" y="421.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 362 421.0)">Share of pairs</text>
+<path d="M474.0,496.0 V494.9 Q474.0,491.9 477.0,491.9 H494.0 Q497.0,491.9 497.0,494.9 V496.0 Z" fill="#f47230"><title>Confidence 0.3 to 0.4: 4 pairs (1.6%)</title></path>
+<path d="M499.0,496.0 V476.5 Q499.0,473.5 502.0,473.5 H519.0 Q522.0,473.5 522.0,476.5 V496.0 Z" fill="#f47230"><title>Confidence 0.4 to 0.5: 22 pairs (9.0%)</title></path>
+<path d="M524.0,496.0 V448.8 Q524.0,445.8 527.0,445.8 H544.0 Q547.0,445.8 547.0,448.8 V496.0 Z" fill="#f47230"><title>Confidence 0.5 to 0.6: 49 pairs (20.1%)</title></path>
+<path d="M549.0,496.0 V460.1 Q549.0,457.1 552.0,457.1 H569.0 Q572.0,457.1 572.0,460.1 V496.0 Z" fill="#f47230"><title>Confidence 0.6 to 0.7: 38 pairs (15.6%)</title></path>
+<path d="M574.0,496.0 V447.8 Q574.0,444.8 577.0,444.8 H594.0 Q597.0,444.8 597.0,447.8 V496.0 Z" fill="#f47230"><title>Confidence 0.7 to 0.8: 50 pairs (20.5%)</title></path>
+<path d="M599.0,496.0 V438.5 Q599.0,435.5 602.0,435.5 H619.0 Q622.0,435.5 622.0,438.5 V496.0 Z" fill="#f47230"><title>Confidence 0.8 to 0.9: 59 pairs (24.2%)</title></path>
+<path d="M624.0,496.0 V476.5 Q624.0,473.5 627.0,473.5 H644.0 Q647.0,473.5 647.0,476.5 V496.0 Z" fill="#f47230"><title>Confidence 0.9 to 1.0: 22 pairs (9.0%)</title></path>
+<text x="406.0" y="360.0" font-size="11" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Mean confidence 0.705, accuracy 0.291</text>
+</svg>

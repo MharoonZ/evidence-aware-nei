@@ -1,0 +1,14 @@
+# Assignment 3 test run 'round4-final', started 2026-12-13 16:21:45
+
+01-node-blackbox-and-whitebox                exit 0    38 s
+02-python-whitebox                           exit 0     9 s
+03-python-whitebox-coverage                  exit 0     1 s
+04-python-existing-suite-added               exit 0    29 s
+05-python-whitebox-plus-existing-coverage    exit 0     0 s
+06-cli-blackbox                              exit 0   116 s
+06b-python-coverage-combine                  exit 0     0 s
+06c-python-all-coverage                      exit 0     1 s
+07-regression                                exit 0    43 s
+08-ui-browser                                exit 0    23 s
+
+exit codes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

@@ -1,0 +1,173 @@
+TAP version 13
+# Subtest: HTTP API integration
+    # Subtest: Loads the live frontend and security headers
+    ok 1 - Loads the live frontend and security headers
+      ---
+      duration_ms: 86.8901
+      type: 'test'
+      ...
+    # Subtest: Reports a real trained model and honest 40% scope
+    not ok 2 - Reports a real trained model and honest 40% scope
+      ---
+      duration_ms: 21.555
+      type: 'test'
+      location: 'C:\\Users\\Admin\\Downloads\\Evidence-Aware-NEI-Complete-Project\\evidence-aware-nei\\tests\\assignment3\\regression-baseline\\legacy-40-percent-tests\\api.legacy.mjs:18:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        100 !== 40
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 40
+      actual: 100
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/api.legacy.mjs:18:214)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/api.legacy.mjs:18:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Paginates and filters actual dataset records
+    ok 3 - Paginates and filters actual dataset records
+      ---
+      duration_ms: 11.122
+      type: 'test'
+      ...
+    # Subtest: Rejects invalid input, invalid JSON and cross-origin training requests
+    ok 4 - Rejects invalid input, invalid JSON and cross-origin training requests
+      ---
+      duration_ms: 19.0477
+      type: 'test'
+      ...
+    # Subtest: Infers, persists history and exports actual probability scores
+    not ok 5 - Infers, persists history and exports actual probability scores
+      ---
+      duration_ms: 17.3257
+      type: 'test'
+      location: 'C:\\Users\\Admin\\Downloads\\Evidence-Aware-NEI-Complete-Project\\evidence-aware-nei\\tests\\assignment3\\regression-baseline\\legacy-40-percent-tests\\api.legacy.mjs:21:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/api.legacy.mjs:21:362)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/api.legacy.mjs:21:3)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: Provides grouped manifest and explicit not-found errors
+    ok 6 - Provides grouped manifest and explicit not-found errors
+      ---
+      duration_ms: 13.0055
+      type: 'test'
+      ...
+    1..6
+not ok 1 - HTTP API integration
+  ---
+  duration_ms: 488.9976
+  type: 'test'
+  location: 'C:\\Users\\Admin\\Downloads\\Evidence-Aware-NEI-Complete-Project\\evidence-aware-nei\\tests\\assignment3\\regression-baseline\\legacy-40-percent-tests\\api.legacy.mjs:10:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Python/Node parity: 277 pairs; max probability difference 6.661338147750939e-16
+# Subtest: Portable Node inference matches Python probabilities for every saved validation pair
+ok 2 - Portable Node inference matches Python probabilities for every saved validation pair
+  ---
+  duration_ms: 70.9903
+  type: 'test'
+  ...
+# Subtest: Every claim and citation-connected group occurs in exactly one split
+ok 3 - Every claim and citation-connected group occurs in exactly one split
+  ---
+  duration_ms: 1.7539
+  type: 'test'
+  ...
+# Subtest: Easy NEI excludes all known evidence and cited papers; IDs and labels are preserved
+ok 4 - Easy NEI excludes all known evidence and cited papers; IDs and labels are preserved
+  ---
+  duration_ms: 11.4103
+  type: 'test'
+  ...
+# Subtest: Final-test/calibration data remain unscored and all probabilities are valid
+not ok 5 - Final-test/calibration data remain unscored and all probabilities are valid
+  ---
+  duration_ms: 5.4258
+  type: 'test'
+  location: 'C:\\Users\\Admin\\Downloads\\Evidence-Aware-NEI-Complete-Project\\evidence-aware-nei\\tests\\assignment3\\regression-baseline\\legacy-40-percent-tests\\model.legacy.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/model.legacy.mjs:29:9)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 40% scope is exactly four implemented modules out of ten
+not ok 6 - 40% scope is exactly four implemented modules out of ten
+  ---
+  duration_ms: 1.0135
+  type: 'test'
+  location: 'C:\\Users\\Admin\\Downloads\\Evidence-Aware-NEI-Complete-Project\\evidence-aware-nei\\tests\\assignment3\\regression-baseline\\legacy-40-percent-tests\\model.legacy.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    10 !== 4
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 4
+  actual: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/regression-baseline/legacy-40-percent-tests/model.legacy.mjs:31:109)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Portable inference handles unseen words and Unicode without invalid probabilities
+ok 7 - Portable inference handles unseen words and Unicode without invalid probabilities
+  ---
+  duration_ms: 0.8166
+  type: 'test'
+  ...
+1..7
+# tests 13
+# suites 0
+# pass 8
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 682.8189

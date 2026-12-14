@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102d35"><meta name="description" content="Evidence Aware NEI: a scientific claim verification research workbench powered by a trained SciFact baseline."><title>Evidence Aware NEI | Research Workbench</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div class="shell">
+ <aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview" aria-label="Evidence Aware home"><span class="brand-symbol">e<span>·</span></span><span>evidence<span class="brand-sub">AWARE NEI</span></span></a>
+  <div class="nav-caption">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+   <a href="#overview" data-nav="overview"><i data-icon="grid"></i>Overview</a>
+   <a href="#verify" data-nav="verify"><i data-icon="scan"></i>Verify a claim</a>
+   <a href="#dataset" data-nav="dataset"><i data-icon="database"></i>Dataset explorer</a>
+   <a href="#training" data-nav="training"><i data-icon="layers"></i>Model training</a>
+   <a href="#history" data-nav="history"><i data-icon="clock"></i>Prediction history</a>
+  </nav>
+  <div class="nav-caption nav-caption-second">EXPERIMENT</div>
+  <nav aria-label="Experiment navigation">
+   <a href="#review" data-nav="review"><i data-icon="users"></i>Hard NEI review</a>
+   <a href="#evaluation" data-nav="evaluation"><i data-icon="chart"></i>Evaluation</a>
+   <a href="#pipeline" data-nav="pipeline"><i data-icon="list"></i>Pipeline</a>
+  </nav>
+ </aside>
+ <div class="main-shell">
+  <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation"><i data-icon="menu"></i></button><strong class="topbar-title" id="breadcrumb">Overview</strong></header>
+  <main id="content" tabindex="-1"><div class="loading"><span class="spinner"></span>Loading…</div></main>
+  <footer>Evidence Aware NEI · SciFact claim verification experiment</footer>
+ </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body></html>

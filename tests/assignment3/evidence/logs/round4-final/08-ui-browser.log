@@ -1,0 +1,27 @@
+# 08-ui-browser
+# started 2026-12-13 16:25:46
+# command: node tests/assignment3/ui.mjs
+
+PASS  UI-01  Overview page loads with the project figures
+PASS  UI-02  Navigation between all eight pages
+PASS  UI-03  Verify a claim with a held-out example
+PASS  UI-04  Editing the input clears the old result
+PASS  UI-05  Input that is too short
+PASS  UI-06  Text containing HTML is shown as text
+PASS  UI-07  Prediction history lists the stored predictions
+PASS  UI-08  Dataset explorer: filter by label and split
+PASS  UI-09  Dataset explorer: search, empty result and paging
+PASS  UI-10  Dataset explorer: inspect one record
+PASS  UI-11  Hard NEI review: name required, decision recorded
+PASS  UI-12  Evaluation page shows the results and the three plots
+PASS  UI-13  Pipeline page: stage table and a run from the browser
+PASS  UI-14  Narrow phone screen (375 pixels)
+PASS  RG-22  Model training page has no Train button
+PASS  RG-23  Removed project-guide and team block stays removed
+PASS  RG-24  Elements of the five original pages are still present
+PASS  UI-15  No script error during the whole session
+
+frontend/app.js: 90 of 103 functions called; 97.9% of the code executed
+ui: 18 passed, 0 failed
+
+# exit code: 0

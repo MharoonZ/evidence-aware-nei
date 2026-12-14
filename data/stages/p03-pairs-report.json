@@ -1,0 +1,1 @@
+{"pairs":1882,"pairs_per_split":{"model-validation":277,"fit":1147,"calibration":180,"final-test":278},"pairs_per_label":{"NEI":1109,"REFUTE":265,"SUPPORT":508},"easy_nei_pairs":1109}

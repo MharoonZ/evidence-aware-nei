@@ -1,0 +1,18 @@
+{
+ "created_at": "2026-12-13T09:55:24Z",
+ "model": "microsoft/deberta-v3-base (about 184 million parameters)",
+ "machine": {
+  "system": "Windows",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "cpu_count": 8,
+  "ram_gb": 31.8,
+  "cuda_gpu": false,
+  "torch_installed": true,
+  "transformers_installed": true
+ },
+ "feasible": true,
+ "reasons": [
+  "no CUDA GPU is available"
+ ],
+ "decision": "The machine could run the optional DeBERTa alternative. It is not part of this delivery; the reported results use the CPU baseline."
+}

@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+.vscode
+ci
+ci-out
+dist
+docs
+tests
+scripts
+ml
+node_modules
+**/__pycache__
+*.docx
+*.html
+*.md
+artifacts/workbench-history.json

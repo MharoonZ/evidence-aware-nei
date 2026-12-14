@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 710" width="658" height="710" role="img">
+<title>Reliability diagrams</title>
+<rect width="658" height="710" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Reliability diagrams</text>
+<text x="24.0" y="49.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Dashed line: perfect calibration. Points below it are overconfident. Provisional: hard NEI not yet human-reviewed.</text>
+<rect x="72" y="65" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="88.0" y="74.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Easy test</text>
+<rect x="182" y="65" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="198.0" y="74.0" font-size="11.5" fill="#666666" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Hard test</text>
+<text x="72.0" y="92.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Easy test, before calibration</text>
+<line x1="72" y1="334.0" x2="302" y2="334.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="338.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<line x1="72" y1="288.0" x2="302" y2="288.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="292.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<line x1="72" y1="242.0" x2="302" y2="242.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="246.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<line x1="72" y1="196.0" x2="302" y2="196.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="200.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<line x1="72" y1="150.0" x2="302" y2="150.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="154.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<line x1="72" y1="104.0" x2="302" y2="104.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="108.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<text x="72.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="118.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="164.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="210.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="256.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="302.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="72" y1="334" x2="302" y2="334" stroke="#666666" stroke-width="1"/>
+<text x="187.0" y="366.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="36" y="219.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 36 219.0)">Accuracy</text>
+<line x1="72" y1="334" x2="302" y2="104" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="158.3,180.7 177.4,150.0 200.8,224.5 222.0,212.9 246.1,154.3 269.6,132.0 289.2,115.2" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="158.3" cy="180.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.375, accuracy 0.667, 3 pairs</title></circle>
+<circle cx="177.4" cy="150.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.458, accuracy 0.800, 5 pairs</title></circle>
+<circle cx="200.8" cy="224.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.560, accuracy 0.476, 21 pairs</title></circle>
+<circle cx="222.0" cy="212.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.652, accuracy 0.526, 19 pairs</title></circle>
+<circle cx="246.1" cy="154.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.757, accuracy 0.781, 32 pairs</title></circle>
+<circle cx="269.6" cy="132.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.859, accuracy 0.878, 41 pairs</title></circle>
+<circle cx="289.2" cy="115.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.944, accuracy 0.951, 123 pairs</title></circle>
+<text x="80.0" y="120.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">ECE 0.0374</text>
+<text x="388.0" y="92.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Easy test, after calibration</text>
+<line x1="388" y1="334.0" x2="618" y2="334.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="338.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<line x1="388" y1="288.0" x2="618" y2="288.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="292.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<line x1="388" y1="242.0" x2="618" y2="242.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="246.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<line x1="388" y1="196.0" x2="618" y2="196.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="200.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<line x1="388" y1="150.0" x2="618" y2="150.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="154.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<line x1="388" y1="104.0" x2="618" y2="104.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="108.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<text x="388.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="434.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="480.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="526.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="572.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="618.0" y="349.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="388" y1="334" x2="618" y2="334" stroke="#666666" stroke-width="1"/>
+<text x="503.0" y="366.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="352" y="219.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 352 219.0)">Accuracy</text>
+<line x1="388" y1="334" x2="618" y2="104" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="473.7,180.7 493.5,180.7 516.4,204.0 539.2,208.5 561.7,157.7 585.8,121.7 603.8,116.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="473.7" cy="180.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.373, accuracy 0.667, 3 pairs</title></circle>
+<circle cx="493.5" cy="180.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.459, accuracy 0.667, 6 pairs</title></circle>
+<circle cx="516.4" cy="204.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.558, accuracy 0.565, 23 pairs</title></circle>
+<circle cx="539.2" cy="208.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.657, accuracy 0.545, 22 pairs</title></circle>
+<circle cx="561.7" cy="157.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.755, accuracy 0.767, 30 pairs</title></circle>
+<circle cx="585.8" cy="121.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.860, accuracy 0.923, 52 pairs</title></circle>
+<circle cx="603.8" cy="116.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Confidence 0.938, accuracy 0.944, 108 pairs</title></circle>
+<text x="396.0" y="120.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">ECE 0.0370</text>
+<text x="72.0" y="418.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Hard test, before calibration</text>
+<line x1="72" y1="660.0" x2="302" y2="660.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="664.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<line x1="72" y1="614.0" x2="302" y2="614.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="618.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<line x1="72" y1="568.0" x2="302" y2="568.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="572.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<line x1="72" y1="522.0" x2="302" y2="522.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="526.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<line x1="72" y1="476.0" x2="302" y2="476.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="480.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<line x1="72" y1="430.0" x2="302" y2="430.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="65.0" y="434.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<text x="72.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="118.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="164.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="210.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="256.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="302.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="72" y1="660" x2="302" y2="660" stroke="#666666" stroke-width="1"/>
+<text x="187.0" y="692.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="36" y="545.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 36 545.0)">Accuracy</text>
+<line x1="72" y1="660" x2="302" y2="430" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="159.9,545.0 176.4,579.5 200.6,602.5 222.3,609.7 245.2,599.0 267.2,580.5 286.5,589.7" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="159.9" cy="545.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.382, accuracy 0.500, 4 pairs</title></circle>
+<circle cx="176.4" cy="579.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.454, accuracy 0.350, 20 pairs</title></circle>
+<circle cx="200.6" cy="602.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.559, accuracy 0.250, 48 pairs</title></circle>
+<circle cx="222.3" cy="609.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.653, accuracy 0.219, 32 pairs</title></circle>
+<circle cx="245.2" cy="599.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.753, accuracy 0.265, 49 pairs</title></circle>
+<circle cx="267.2" cy="580.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.849, accuracy 0.345, 55 pairs</title></circle>
+<circle cx="286.5" cy="589.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.933, accuracy 0.306, 36 pairs</title></circle>
+<text x="80.0" y="446.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">ECE 0.4322</text>
+<text x="388.0" y="418.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Hard test, after calibration</text>
+<line x1="388" y1="660.0" x2="618" y2="660.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="664.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<line x1="388" y1="614.0" x2="618" y2="614.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="618.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<line x1="388" y1="568.0" x2="618" y2="568.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="572.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<line x1="388" y1="522.0" x2="618" y2="522.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="526.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<line x1="388" y1="476.0" x2="618" y2="476.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="480.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<line x1="388" y1="430.0" x2="618" y2="430.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="381.0" y="434.0" font-size="10.5" fill="#666666" text-anchor="end" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<text x="388.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.0</text>
+<text x="434.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.2</text>
+<text x="480.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.4</text>
+<text x="526.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.6</text>
+<text x="572.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">0.8</text>
+<text x="618.0" y="675.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">1.0</text>
+<line x1="388" y1="660" x2="618" y2="660" stroke="#666666" stroke-width="1"/>
+<text x="503.0" y="692.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">Confidence</text>
+<text x="352" y="545.0" font-size="11" fill="#666666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" transform="rotate(-90 352 545.0)">Accuracy</text>
+<line x1="388" y1="660" x2="618" y2="430" stroke="#666666" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="475.2,545.0 491.9,586.8 515.3,594.3 538.5,599.5 561.6,614.0 584.2,578.1 603.9,586.8" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="475.2" cy="545.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.379, accuracy 0.500, 4 pairs</title></circle>
+<circle cx="491.9" cy="586.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.452, accuracy 0.318, 22 pairs</title></circle>
+<circle cx="515.3" cy="594.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.553, accuracy 0.286, 49 pairs</title></circle>
+<circle cx="538.5" cy="599.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.654, accuracy 0.263, 38 pairs</title></circle>
+<circle cx="561.6" cy="614.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.755, accuracy 0.200, 50 pairs</title></circle>
+<circle cx="584.2" cy="578.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.853, accuracy 0.356, 59 pairs</title></circle>
+<circle cx="603.9" cy="586.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Confidence 0.939, accuracy 0.318, 22 pairs</title></circle>
+<text x="396.0" y="446.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">ECE 0.4184</text>
+</svg>

@@ -1,0 +1,95 @@
+{"at": "2026-12-13T09:54:24Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P01", "event": "executed", "reason": "no checkpoint; 1109 claims, 5183 documents", "seconds": 0.233}
+{"at": "2026-12-13T09:54:24Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P02", "event": "executed", "reason": "no checkpoint; 572 groups in 4 splits", "seconds": 0.122}
+{"at": "2026-12-13T09:54:25Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P03", "event": "executed", "reason": "no checkpoint; 1882 pairs, 1109 easy NEI", "seconds": 0.437}
+{"at": "2026-12-13T09:54:25Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P04", "event": "executed", "reason": "no checkpoint; 173 candidates for 173 final-test claims", "seconds": 0.229}
+{"at": "2026-12-13T09:54:25Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P05", "event": "waiting", "reason": "0 of 173 hard NEI candidates have 2 independent reviews. Record the remaining decisions on the Hard NEI review page, then run the pipeline again."}
+{"at": "2026-12-13T09:54:25Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P06", "event": "blocked", "reason": "waiting for P05"}
+{"at": "2026-12-13T09:54:28Z", "run_id": "nei-seed42", "invocation": "bff3299955d4", "stage": "P07", "event": "executed", "reason": "no checkpoint; C=3.0, validation Macro-F1 0.6693", "seconds": 2.734}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P05", "event": "executed", "reason": "last status was WAITING; 139 of 173 accepted (provisional, not reviewed)", "seconds": 0.029}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P06", "event": "executed", "reason": "no checkpoint; easy and hard tests of 244 pairs, 139 matched NEI claims", "seconds": 0.112}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P08", "event": "executed", "reason": "no checkpoint; 3 score files; 1000 pairs scored in 0.10s", "seconds": 0.326}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P09", "event": "executed", "reason": "no checkpoint; T = 1.0681 on 180 calibration pairs", "seconds": 0.033}
+{"at": "2026-12-13T09:54:39Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P10", "event": "executed", "reason": "no checkpoint; 16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors", "seconds": 0.144}
+{"at": "2026-12-13T09:54:40Z", "run_id": "nei-seed42", "invocation": "6adbfbabe593", "stage": "P11", "event": "failed", "reason": "RuntimeError: Privacy scan found 1 problem(s); see artifacts/release/package-scan.json. The research package was not built."}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P05", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:00Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P10", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T09:55:02Z", "run_id": "nei-seed42", "invocation": "0b4178993fb7", "stage": "P11", "event": "executed", "reason": "last status was FAILED; replay 16/16 within tolerance; package of 24 files (provisional)", "seconds": 1.164}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P05", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:26Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P10", "event": "executed", "reason": "forced; 16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors", "seconds": 0.157}
+{"at": "2026-12-13T10:00:27Z", "run_id": "nei-seed42", "invocation": "88ae3906e09b", "stage": "P11", "event": "executed", "reason": "input changed: artifacts/evaluation/plots/metric-comparison.svg; replay 16/16 within tolerance; package of 24 files (provisional)", "seconds": 1.22}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P05", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:00:50Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P10", "event": "executed", "reason": "forced; 16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors", "seconds": 0.139}
+{"at": "2026-12-13T10:00:51Z", "run_id": "nei-seed42", "invocation": "92dffaac9f64", "stage": "P11", "event": "executed", "reason": "input changed: artifacts/evaluation/plots/metric-comparison.svg; replay 16/16 within tolerance; package of 24 files (provisional)", "seconds": 1.138}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P05", "event": "waiting", "reason": "0 of 173 hard NEI candidates have 2 independent reviews. Record the remaining decisions on the Hard NEI review page, then run the pipeline again."}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P06", "event": "blocked", "reason": "waiting for P05"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P08", "event": "blocked", "reason": "waiting for P06"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P09", "event": "blocked", "reason": "waiting for P08"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P10", "event": "blocked", "reason": "waiting for P09"}
+{"at": "2026-12-13T10:05:15Z", "run_id": "nei-seed42", "invocation": "29051d7f10f0", "stage": "P11", "event": "blocked", "reason": "waiting for P10"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P05", "event": "executed", "reason": "last status was WAITING; 139 of 173 accepted (provisional, not reviewed)", "seconds": 0.033}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P10", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:05:30Z", "run_id": "nei-seed42", "invocation": "435f60e55a51", "stage": "P11", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:24Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P01", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:24Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:24Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P05", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P10", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:09:25Z", "run_id": "nei-seed42", "invocation": "1236e1fd63b8", "stage": "P11", "event": "executed", "reason": "forced; replay 16/16 within tolerance; package of 24 files (provisional)", "seconds": 0.837}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P01", "event": "executed", "reason": "configuration changed; 1109 claims, 5183 documents", "seconds": 0.184}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P02", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P03", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P04", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P05", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P06", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P07", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P08", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P09", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:12Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P10", "event": "skipped", "reason": "checkpoint valid; outputs verified"}
+{"at": "2026-12-13T10:57:13Z", "run_id": "nei-seed42", "invocation": "7582f3a847bc", "stage": "P11", "event": "executed", "reason": "configuration changed; replay 16/16 within tolerance; package of 24 files (provisional)", "seconds": 0.832}

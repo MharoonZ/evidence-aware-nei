@@ -1,0 +1,1 @@
+{"groups":572,"largest_group":9,"single_claim_groups":237,"groups_per_split":{"fit":343,"model-validation":86,"calibration":57,"final-test":86},"claims_per_split":{"model-validation":164,"fit":657,"calibration":115,"final-test":173},"group_overlap_between_splits":0}

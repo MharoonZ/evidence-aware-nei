@@ -1,0 +1,14 @@
+# Assignment 3 test run 'round3-after-second-fix', started 2026-12-13 16:13:47
+
+01-node-blackbox-and-whitebox                exit 1    41 s
+02-python-whitebox                           exit 0     9 s
+03-python-whitebox-coverage                  exit 0     1 s
+04-python-existing-suite-added               exit 0    33 s
+05-python-whitebox-plus-existing-coverage    exit 0     1 s
+06-cli-blackbox                              exit 1   125 s
+06b-python-coverage-combine                  exit 0     0 s
+06c-python-all-coverage                      exit 0     0 s
+07-regression                                exit 0    43 s
+08-ui-browser                                exit 0    27 s
+
+exit codes: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0]

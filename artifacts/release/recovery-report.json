@@ -1,0 +1,144 @@
+{
+ "requirement": "NFR-02 Reliability and Recoverability",
+ "created_at": "2026-12-13T10:09:35Z",
+ "workspace": "separate temporary copy of data/raw; removed after the test",
+ "review_policy": "provisional-unreviewed",
+ "interrupted_stage": "P09",
+ "completed_stages_reexecuted": 0,
+ "execution_counts": {
+  "P01": 1,
+  "P02": 1,
+  "P03": 1,
+  "P04": 1,
+  "P05": 1,
+  "P06": 1,
+  "P07": 1,
+  "P08": 1,
+  "P09": 2,
+  "P10": 1,
+  "P11": 1
+ },
+ "checks": {
+  "run_1_completed_P01_to_P08": true,
+  "run_1_interrupted_P09": true,
+  "run_2_skipped_P01_to_P08": true,
+  "run_2_executed_P09_to_P11": true,
+  "no_completed_stage_reexecuted": true,
+  "run_2_finished_all_stages": true
+ },
+ "passed": true,
+ "run_1": [
+  {
+   "stage": "P01",
+   "event": "executed",
+   "reason": "no checkpoint; 1109 claims, 5183 documents"
+  },
+  {
+   "stage": "P02",
+   "event": "executed",
+   "reason": "no checkpoint; 572 groups in 4 splits"
+  },
+  {
+   "stage": "P03",
+   "event": "executed",
+   "reason": "no checkpoint; 1882 pairs, 1109 easy NEI"
+  },
+  {
+   "stage": "P04",
+   "event": "executed",
+   "reason": "no checkpoint; 173 candidates for 173 final-test claims"
+  },
+  {
+   "stage": "P05",
+   "event": "executed",
+   "reason": "no checkpoint; 139 of 173 accepted (provisional, not reviewed)"
+  },
+  {
+   "stage": "P06",
+   "event": "executed",
+   "reason": "no checkpoint; easy and hard tests of 244 pairs, 139 matched NEI claims"
+  },
+  {
+   "stage": "P07",
+   "event": "executed",
+   "reason": "no checkpoint; C=3.0, validation Macro-F1 0.6693"
+  },
+  {
+   "stage": "P08",
+   "event": "executed",
+   "reason": "no checkpoint; 3 score files; 1000 pairs scored in 0.09s"
+  },
+  {
+   "stage": "P09",
+   "event": "failed",
+   "reason": "InjectedFailure: P09 was interrupted before its checkpoint was committed"
+  },
+  {
+   "stage": "P10",
+   "event": "blocked",
+   "reason": "waiting for P09"
+  },
+  {
+   "stage": "P11",
+   "event": "blocked",
+   "reason": "waiting for P10"
+  }
+ ],
+ "run_2": [
+  {
+   "stage": "P01",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P02",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P03",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P04",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P05",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P06",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P07",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P08",
+   "event": "skipped",
+   "reason": "checkpoint valid; outputs verified"
+  },
+  {
+   "stage": "P09",
+   "event": "executed",
+   "reason": "last status was FAILED; T = 1.0681 on 180 calibration pairs"
+  },
+  {
+   "stage": "P10",
+   "event": "executed",
+   "reason": "no checkpoint; 16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors"
+  },
+  {
+   "stage": "P11",
+   "event": "executed",
+   "reason": "no checkpoint; replay 16/16 within tolerance; package of 24 files (provisional)"
+  }
+ ]
+}

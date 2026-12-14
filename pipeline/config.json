@@ -1,0 +1,60 @@
+{
+  "run_id": "nei-seed42",
+  "seed": 42,
+  "dataset": {
+    "name": "SciFact",
+    "source": "https://github.com/allenai/scifact",
+    "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+    "files": ["corpus.jsonl", "claims_train.jsonl", "claims_dev.jsonl"],
+    "sha256": {
+      "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+      "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0",
+      "claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217"
+    }
+  },
+  "class_order": ["SUPPORT", "REFUTE", "NEI"],
+  "splits": {
+    "names": ["fit", "model-validation", "calibration", "final-test"],
+    "borders": [0.60, 0.75, 0.85, 1.0]
+  },
+  "easy_nei": {
+    "max_jaccard": 0.025,
+    "max_attempts": 1000
+  },
+  "hard_nei": {
+    "split": "final-test"
+  },
+  "review": {
+    "policy": "two-reviewer",
+    "required_reviewers": 2,
+    "decisions": ["insufficient", "sufficient", "unrelated"],
+    "accept_when": "two different reviewers both answer insufficient",
+    "provisional_min_claim_coverage": 0.2
+  },
+  "model": {
+    "name": "TF-IDF + Logistic Regression",
+    "max_features": 7000,
+    "c_grid": [0.3, 1.0, 3.0],
+    "max_iter": 1000,
+    "class_weight": "balanced",
+    "selection": "model-validation Macro-F1"
+  },
+  "calibration": {
+    "method": "temperature scaling",
+    "fit_on": "calibration-easy",
+    "bounds": [0.05, 20.0]
+  },
+  "metrics": {
+    "names": ["nei_f1", "macro_f1", "ece", "brier"],
+    "ece_bins": 10,
+    "ece_definition": "equal-width bins over (0, 1], right-closed, confidence = maximum class probability",
+    "brier_definition": "mean over pairs of the squared error summed over the three classes"
+  },
+  "reproducibility": {
+    "tolerance": 0.000001
+  },
+  "performance": {
+    "pairs": 1000,
+    "limit_seconds": 60
+  }
+}

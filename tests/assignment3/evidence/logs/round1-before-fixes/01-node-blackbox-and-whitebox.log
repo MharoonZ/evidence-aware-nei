@@ -1,0 +1,188 @@
+# 01-node-blackbox-and-whitebox
+# started 2026-12-13 15:52:48
+# command: node --test --test-reporter=spec --experimental-test-coverage --test-coverage-include=backend/** tests/assignment3/bb_api.mjs tests/assignment3/bb_api_empty.mjs tests/assignment3/wb_node.mjs
+
+Evidence Aware NEI: http://127.0.0.1:4291
+✔ BB-01 Health check (79.2368ms)
+✔ BB-02 Home page and security headers (13.3574ms)
+✔ BB-03 Unknown page (6.94ms)
+✔ BB-04 Unknown API route (6.3042ms)
+✔ BB-05 Path traversal outside the frontend folder (18.1431ms)
+✔ BB-06 Unsupported method on a page (10.6536ms)
+✖ BB-07 Unsupported method on an existing API route (11.208ms)
+✔ BB-08 Dataset default page (10.8949ms)
+✔ BB-09 Filter by label (24.5809ms)
+✔ BB-10 Combined split and label filter (17.1933ms)
+✔ BB-11 Search is case-insensitive (22.1346ms)
+✔ BB-12 Search with no match (10.0827ms)
+✔ BB-13 Page number boundaries (28.1265ms)
+✔ BB-14 Unknown label value (8.0548ms)
+✔ BB-15 Very long search text (12.8345ms)
+✔ BB-16 Split manifest (14.848ms)
+✔ BB-17 Examples come from validation data only (5.3535ms)
+✔ BB-18 Valid prediction (26.1468ms)
+✔ BB-19 Claim length boundaries (29.9273ms)
+✔ BB-20 Evidence length boundaries (28.7097ms)
+✔ BB-21 Whitespace does not count towards the minimum length (5.7282ms)
+✔ BB-22 Missing and wrongly typed fields (26.2993ms)
+✔ BB-23 Malformed JSON body (5.1977ms)
+✔ BB-24 Wrong content type (5.2416ms)
+✔ BB-25 Cross-origin request (12.1462ms)
+✔ BB-26 Oversized request body (8.9938ms)
+✖ BB-27 Evidence at the character limit in a non-Latin script (6014.6788ms)
+✔ BB-28 Text the model has no vocabulary for (9.1148ms)
+✔ BB-29 Same input gives the same output (16.1051ms)
+✔ BB-30 Validation examples are predicted as recorded by training (22.1493ms)
+✔ BB-31 History is newest first and saved to disk (20.1226ms)
+✔ BB-32 CSV export (10.346ms)
+✔ BB-33 Spreadsheet formula injection in the export (14.7786ms)
+✔ BB-34 History keeps at most 500 predictions (5110.7386ms)
+✔ BB-77 1,000 predictions within the time limit (11495.7562ms)
+✔ BB-35 Project summary (9.0004ms)
+✔ BB-36 Module list (2.6685ms)
+✔ BB-37 Candidate list (7.0486ms)
+✔ BB-38 First review of a candidate (8.084ms)
+✔ BB-39 A reviewer changes their own decision (22.6732ms)
+✔ BB-40 Second and third reviewer (18.561ms)
+✔ BB-41 Reviewer name length boundaries (21.4867ms)
+✔ BB-42 Invalid decision values (8.042ms)
+✔ BB-43 Unknown candidate (6.6072ms)
+✔ BB-44 Note longer than 500 characters (16.0371ms)
+✔ BB-45 To-do, done and closed lists per reviewer (19.2981ms)
+✔ BB-46 Reviews are saved to the review file (2.1828ms)
+✔ BB-47 Evaluation results (12.4323ms)
+✔ BB-48 F1 is unchanged by calibration (9.4766ms)
+✔ BB-49 Plots (9.991ms)
+✔ BB-50 Hard NEI error table (7.0714ms)
+✔ BB-51 Reproduction and privacy reports (11.2286ms)
+✔ BB-52 Research package download (8.4565ms)
+✔ BB-53 Pipeline status (15.9137ms)
+✔ BB-54 Run with an unknown review policy (12.5971ms)
+✔ BB-55 Start a run, reject a second run, reuse checkpoints (4709.2055ms)
+Evidence Aware NEI: http://127.0.0.1:4292
+✔ BB-56 Evaluation before the pipeline has run (81.2448ms)
+✔ BB-57 Hard NEI review before candidates exist (22.2154ms)
+✔ BB-58 Prediction without a fitted temperature (25.5786ms)
+✔ BB-59 Status and summary before the pipeline has run (22.9388ms)
+✔ BB-60 Default run waits for the human review (6729.7155ms)
+✔ BB-61 Partial review still waits (8724.6553ms)
+✔ BB-62 Complete review produces reviewed (non-provisional) results (7817.9234ms)
+Evidence Aware NEI: http://127.0.0.1:4293
+✔ WB-N01 auxiliary(): zero-denominator guards (8.6551ms)
+✔ WB-N02 auxiliary(): negation flags (2.3616ms)
+✔ WB-N03 auxiliary(): overlap ratios and shared numbers (2.232ms)
+✔ WB-N04 vectorize(): unknown words, empty text and normalisation (5.9473ms)
+✔ WB-N05 vectorize(): token boundaries match Python (1.9696ms)
+✔ WB-N06 predict(): calibration decision (4.6212ms)
+✔ WB-N07 predict(): result is the softmax of the returned logits (1.9155ms)
+✔ WB-N08 predict(): input with no known words (1.7235ms)
+✔ WB-N09 Start-up with unreadable history and review files (109.446ms)
+✔ WB-N10 csv(): every formula prefix and quote doubling (113.6834ms)
+✔ WB-N11 Static files: HEAD branch and content types (34.1466ms)
+✖ WB-N12 pageOf(): numeric edge values (21.7918ms)
+✔ WB-N13 Review list: show filter decision (83.6356ms)
+ENOENT: no such file or directory, open 'C:\Users\Admin\AppData\Local\Temp\nei-a3-EPkHVQ\data\split-manifest.json'
+✔ WB-N14 Unexpected error becomes a generic HTTP 500 (9.1118ms)
+✖ WB-N15 Pipeline job: interpreter cannot be started (2079.9678ms)
+✔ WB-N16 Pipeline job: run ends with a non-zero exit code (295.9978ms)
+✔ WB-N17 Pipeline job: successful run after failures (5724.2073ms)
+✔ WB-N18 POST guard order: origin, then content type, then route (29.6354ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 77
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28615.736
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------
+ℹ backend        |        |          |         | 
+ℹ  inference.mjs | 100.00 |   100.00 |  100.00 | 
+ℹ  modules.mjs   | 100.00 |   100.00 |  100.00 | 
+ℹ  server.mjs    | 100.00 |    95.71 |   95.92 | 
+ℹ ---------------------------------------------------------------
+ℹ all files      | 100.00 |    96.35 |   96.92 | 
+ℹ ---------------------------------------------------------------
+ℹ end of coverage report
+
+✖ failing tests:
+
+test at tests\assignment3\harness.mjs:26:22
+✖ BB-07 Unsupported method on an existing API route (11.208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 405
+  
+      at file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/bb_api.mjs:34:184
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 405,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\assignment3\harness.mjs:26:22
+✖ BB-27 Evidence at the character limit in a non-Latin script (6014.6788ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 200
+  
+      at file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/bb_api.mjs:97:29
+      at async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\assignment3\harness.mjs:26:22
+✖ WB-N12 pageOf(): numeric edge values (21.7918ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'object' !== 'number'
+  
+      at file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/wb_node.mjs:56:117
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'object',
+    expected: 'number',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\assignment3\harness.mjs:26:22
+✖ WB-N15 Pipeline job: interpreter cannot be started (2079.9678ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Python could not be started/. Input:
+  
+  'A stage failed. Completed stages keep their checkpoints; fix the cause and run again.'
+  
+      at file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/wb_node.mjs:67:128
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async TestContext.<anonymous> (file:///C:/Users/Admin/Downloads/Evidence-Aware-NEI-Complete-Project/evidence-aware-nei/tests/assignment3/harness.mjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'A stage failed. Completed stages keep their checkpoints; fix the cause and run again.',
+    expected: /Python could not be started/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+# exit code: 1

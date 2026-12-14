@@ -1,0 +1,2 @@
+# Store every file byte for byte: the pipeline pins SHA-256 values of data files.
+* -text

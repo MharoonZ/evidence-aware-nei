@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+.venv/
+node_modules/
+artifacts/workbench-history.json
+dist/
+.claude/
+.vscode/
+*Progress Report*.docx
+ci-out/

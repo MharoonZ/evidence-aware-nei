@@ -1,0 +1,248 @@
+{
+ "schema_version": 1,
+ "run_id": "nei-seed42",
+ "stages": {
+  "P01": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T10:57:12Z",
+   "completed_at": "2026-12-13T10:57:12Z",
+   "config_fingerprint": "2db2bab3b1e960afff3a563ffb5b28fe7907a63efa6b2af4f9dfc0a2eb89ba9d",
+   "input_fingerprints": {
+    "data/raw/corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+    "data/raw/claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0",
+    "data/raw/claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217"
+   },
+   "outputs": [
+    "data/stages/p01-claims.json",
+    "data/stages/p01-import-report.json"
+   ],
+   "seconds": 0.168,
+   "message": "1109 claims, 5183 documents",
+   "executions": 2,
+   "summary": "1109 claims, 5183 documents"
+  },
+  "P02": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:24Z",
+   "completed_at": "2026-12-13T09:54:24Z",
+   "config_fingerprint": "9bf689d9d9b130bf2dec10bd8dfda0b39eeedc26a276d1083ca2b138be64b606",
+   "input_fingerprints": {
+    "data/stages/p01-claims.json": "0155cb87f7fbfebb6467e423d6921b0c30cd85107c860c33f8f5f4b123a387b8"
+   },
+   "outputs": [
+    "data/split-manifest.json",
+    "data/stages/p02-split-report.json",
+    "data/stages/p02-rng-state.json"
+   ],
+   "seconds": 0.057,
+   "message": "572 groups in 4 splits",
+   "executions": 1,
+   "summary": "572 groups in 4 splits"
+  },
+  "P03": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:24Z",
+   "completed_at": "2026-12-13T09:54:25Z",
+   "config_fingerprint": "f5437e72b17d191dd6d0364ef1c6373f4dde92e4b2852a67234c12245f5504c5",
+   "input_fingerprints": {
+    "data/raw/corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+    "data/stages/p01-claims.json": "0155cb87f7fbfebb6467e423d6921b0c30cd85107c860c33f8f5f4b123a387b8",
+    "data/split-manifest.json": "e8f260520305d5af2f3eeb37f6867174b0a682269337d6926a3ef1e7bbc27b9c",
+    "data/stages/p02-rng-state.json": "33eea13bcfae019eacf0497e29efb82f2b83b7700534acd8c8b8aac1658b3d63"
+   },
+   "outputs": [
+    "data/pairs.json",
+    "data/splits/fit.json",
+    "data/splits/model-validation.json",
+    "data/splits/calibration.json",
+    "data/splits/final-test.json",
+    "data/stages/p03-pairs-report.json"
+   ],
+   "seconds": 0.342,
+   "message": "1882 pairs, 1109 easy NEI",
+   "executions": 1,
+   "summary": "1882 pairs, 1109 easy NEI"
+  },
+  "P04": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:25Z",
+   "completed_at": "2026-12-13T09:54:25Z",
+   "config_fingerprint": "3f805d7566cc9558b8b529cde47c60a41f4602f417b574b1c700ce89276ef263",
+   "input_fingerprints": {
+    "data/raw/corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+    "data/stages/p01-claims.json": "0155cb87f7fbfebb6467e423d6921b0c30cd85107c860c33f8f5f4b123a387b8",
+    "data/split-manifest.json": "e8f260520305d5af2f3eeb37f6867174b0a682269337d6926a3ef1e7bbc27b9c",
+    "data/pairs.json": "2d383e9aa547a3fee1d41f4ac626f4ef3027ccb361b781b18374e20643ba3484"
+   },
+   "outputs": [
+    "data/hard/candidates.json",
+    "data/stages/p04-candidate-report.json"
+   ],
+   "seconds": 0.198,
+   "message": "173 candidates for 173 final-test claims",
+   "executions": 1,
+   "summary": "173 candidates for 173 final-test claims"
+  },
+  "P05": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T10:05:30Z",
+   "completed_at": "2026-12-13T10:05:30Z",
+   "config_fingerprint": "3c7fb59229cc1db688cf79c96c5b71a551a1b0252ead05654c32569252663a0d",
+   "input_fingerprints": {
+    "data/hard/candidates.json": "f69cf0a91b02e027708742adff585ecdc81213078f058bb3e47bda19b7541e60"
+   },
+   "outputs": [
+    "data/hard/adjudicated.json"
+   ],
+   "seconds": 0.017,
+   "message": "139 of 173 accepted (provisional, not reviewed)",
+   "executions": 4,
+   "summary": "139 of 173 accepted (provisional, not reviewed)"
+  },
+  "P07": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:25Z",
+   "completed_at": "2026-12-13T09:54:28Z",
+   "config_fingerprint": "71542c43fb42d0f5c93f337780acdf97c691dfdd0c95e80488a329790beeca06",
+   "input_fingerprints": {
+    "data/splits/fit.json": "5dc064fc171290cffe3430f5252fa20426b7ea2a9fb7948163472e13fea6da07",
+    "data/splits/model-validation.json": "de7a211ad81b086061d518f1fe51038117914c46584ab34c05e6964bb5c03025"
+   },
+   "outputs": [
+    "artifacts/model.json",
+    "artifacts/baseline.joblib",
+    "artifacts/validation-predictions.json",
+    "artifacts/training-summary.json"
+   ],
+   "seconds": 2.652,
+   "message": "C=3.0, validation Macro-F1 0.6693",
+   "executions": 1,
+   "summary": "C=3.0, validation Macro-F1 0.6693"
+  },
+  "P06": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:39Z",
+   "completed_at": "2026-12-13T09:54:39Z",
+   "config_fingerprint": "7d1f527778cd8f8fc2a15f40a43dea7b75525038b4dcb49bff9d73d74f1e26d4",
+   "input_fingerprints": {
+    "data/splits/final-test.json": "1c1c558fa16d1fee589a1d22a88b39fedb1ee5b5df8b2569f7ca36b99f20fe7c",
+    "data/splits/calibration.json": "1bf2d54d3f110941ee6597b028e8af1c10aa37c4c20dd43e3889c6c5c15654f2",
+    "data/split-manifest.json": "e8f260520305d5af2f3eeb37f6867174b0a682269337d6926a3ef1e7bbc27b9c",
+    "data/hard/candidates.json": "f69cf0a91b02e027708742adff585ecdc81213078f058bb3e47bda19b7541e60",
+    "data/hard/adjudicated.json": "fcd4b66ab4546af275c99fff4f733aa02fb440061b4bcc734dbc7781dfaa2369"
+   },
+   "outputs": [
+    "data/frozen/easy-test.json",
+    "data/frozen/hard-test.json",
+    "data/frozen/calibration-easy.json",
+    "data/frozen/freeze-report.json"
+   ],
+   "seconds": 0.062,
+   "message": "easy and hard tests of 244 pairs, 139 matched NEI claims",
+   "executions": 1,
+   "summary": "easy and hard tests of 244 pairs, 139 matched NEI claims"
+  },
+  "P08": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:39Z",
+   "completed_at": "2026-12-13T09:54:39Z",
+   "config_fingerprint": "c1765c86d05e70e789303d5cddbcdd33a53a1d8af6e958d6232c4f225cdfcff2",
+   "input_fingerprints": {
+    "artifacts/baseline.joblib": "7863ecafc48d0360d209b1405547369d42d5da47acf03e59f34f840bf59dcfde",
+    "data/frozen/freeze-report.json": "081288e82c5c67a017cf52760166feca0f383a6eb7b3f900a72de27fa6e14b8d",
+    "data/frozen/calibration-easy.json": "1bf2d54d3f110941ee6597b028e8af1c10aa37c4c20dd43e3889c6c5c15654f2",
+    "data/frozen/easy-test.json": "768702c12c8bd210c50788630561e85354e1a33cbdd4ba52f03820f6749460e4",
+    "data/frozen/hard-test.json": "a3dae683e125cd1548eed266a25ac2b804ea823a6d4a455938f5ee1d520ec2f9"
+   },
+   "outputs": [
+    "artifacts/scores/calibration-easy.json",
+    "artifacts/scores/easy-test.json",
+    "artifacts/scores/hard-test.json",
+    "artifacts/scores/throughput.json"
+   ],
+   "seconds": 0.276,
+   "message": "3 score files; 1000 pairs scored in 0.10s",
+   "executions": 1,
+   "summary": "3 score files; 1000 pairs scored in 0.10s"
+  },
+  "P09": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T09:54:39Z",
+   "completed_at": "2026-12-13T09:54:39Z",
+   "config_fingerprint": "55ddd9944520927b85609cbfc9c9e03de8c7705b263a057009777c89b21fa23a",
+   "input_fingerprints": {
+    "artifacts/scores/calibration-easy.json": "b0413fb4c5c441c358b0829c59f2addd1b5932626c4023358dcd9b3705e6c071"
+   },
+   "outputs": [
+    "artifacts/calibration/temperature.json"
+   ],
+   "seconds": 0.017,
+   "message": "T = 1.0681 on 180 calibration pairs",
+   "executions": 1,
+   "summary": "T = 1.0681 on 180 calibration pairs"
+  },
+  "P10": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T10:00:50Z",
+   "completed_at": "2026-12-13T10:00:50Z",
+   "config_fingerprint": "e61d704860025ffd40f1af29bb85e413ebb1068a2a81cd5e87c50a44a71e5884",
+   "input_fingerprints": {
+    "artifacts/scores/easy-test.json": "7a9f475d68405088b960e40f2e52595a2f26d5048f79383d6ca9101cada6389f",
+    "artifacts/scores/hard-test.json": "8a3d6986a5d32f1c4f7303b39a2500cd615787a721924c1fd9b039811eef9c14",
+    "artifacts/calibration/temperature.json": "230dcef7e1cb0ee8a9b0185967f81360e2c6186d23f56509ca2072f576ba6c80",
+    "data/frozen/easy-test.json": "768702c12c8bd210c50788630561e85354e1a33cbdd4ba52f03820f6749460e4",
+    "data/frozen/hard-test.json": "a3dae683e125cd1548eed266a25ac2b804ea823a6d4a455938f5ee1d520ec2f9"
+   },
+   "outputs": [
+    "artifacts/evaluation/metrics.json",
+    "artifacts/evaluation/hard-nei-errors.json",
+    "artifacts/evaluation/plots/reliability.svg",
+    "artifacts/evaluation/plots/confidence-histogram.svg",
+    "artifacts/evaluation/plots/metric-comparison.svg"
+   ],
+   "seconds": 0.072,
+   "message": "16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors",
+   "executions": 3,
+   "summary": "16 metrics; hard NEI-F1 0.063 vs easy 0.948; 134 hard NEI errors"
+  },
+  "P11": {
+   "status": "COMPLETED",
+   "started_at": "2026-12-13T10:57:12Z",
+   "completed_at": "2026-12-13T10:57:13Z",
+   "config_fingerprint": "98d4a2a9733cdb5ede1696d0645a2c7e50c40bcaf08206cd3aeb7af58966247f",
+   "input_fingerprints": {
+    "data/split-manifest.json": "e8f260520305d5af2f3eeb37f6867174b0a682269337d6926a3ef1e7bbc27b9c",
+    "data/hard/adjudicated.json": "fcd4b66ab4546af275c99fff4f733aa02fb440061b4bcc734dbc7781dfaa2369",
+    "data/frozen/easy-test.json": "768702c12c8bd210c50788630561e85354e1a33cbdd4ba52f03820f6749460e4",
+    "data/frozen/hard-test.json": "a3dae683e125cd1548eed266a25ac2b804ea823a6d4a455938f5ee1d520ec2f9",
+    "data/frozen/calibration-easy.json": "1bf2d54d3f110941ee6597b028e8af1c10aa37c4c20dd43e3889c6c5c15654f2",
+    "data/frozen/freeze-report.json": "081288e82c5c67a017cf52760166feca0f383a6eb7b3f900a72de27fa6e14b8d",
+    "artifacts/model.json": "b007bcf3e9225f340b41257a269880f9b056fea3804227b6c7768aa496ddf2a1",
+    "artifacts/training-summary.json": "cbaa4b9652d63d873d0c486e5b6f450184b9740dcad29cd7b10e1998e8cccbaf",
+    "artifacts/validation-predictions.json": "2ca624cd0ebc8ca29cdacedb3e31d4892f97b78ef982e5f1ec0dd0bed56dadb5",
+    "artifacts/scores/throughput.json": "d434af75f933c14f82cd48c9e8dcd6671e082a3df9826df2a21a44dc2082cd46",
+    "artifacts/calibration/temperature.json": "230dcef7e1cb0ee8a9b0185967f81360e2c6186d23f56509ca2072f576ba6c80",
+    "artifacts/evaluation/metrics.json": "9675d8a5826133438e512f1a15caa3fbab1101f1d1972548d29e28e94d431481",
+    "artifacts/evaluation/hard-nei-errors.json": "6216239041fd8c02b780167febf344de787c2b7b8d21e4323e448279699c9ae7",
+    "artifacts/scores/calibration-easy.json": "b0413fb4c5c441c358b0829c59f2addd1b5932626c4023358dcd9b3705e6c071",
+    "artifacts/scores/easy-test.json": "7a9f475d68405088b960e40f2e52595a2f26d5048f79383d6ca9101cada6389f",
+    "artifacts/scores/hard-test.json": "8a3d6986a5d32f1c4f7303b39a2500cd615787a721924c1fd9b039811eef9c14",
+    "artifacts/evaluation/plots/reliability.svg": "5a40fd44c03f8404754754f0c1272562864df279f5d64d075655b719eaaa1e37",
+    "artifacts/evaluation/plots/confidence-histogram.svg": "d07cd9de1de29851220007de91684a2cefb190391e8ba557517729c4a3cc9f68",
+    "artifacts/evaluation/plots/metric-comparison.svg": "762190a86936e75c70918c435a4085a71864b7f519758c28f0b29b03e6f0bd28",
+    "data/raw/corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62"
+   },
+   "outputs": [
+    "artifacts/release/replay-bundle.json",
+    "artifacts/release/reproduction-report.json",
+    "artifacts/release/package-scan.json",
+    "artifacts/release/research-package.zip",
+    "artifacts/release/release-manifest.json"
+   ],
+   "seconds": 0.806,
+   "message": "replay 16/16 within tolerance; package of 24 files (provisional)",
+   "executions": 6,
+   "summary": "replay 16/16 within tolerance; package of 24 files (provisional)"
+  }
+ }
+}

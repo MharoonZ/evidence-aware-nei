@@ -1,0 +1,18 @@
+{
+ "file": "frontend/app.js",
+ "tool": "Chromium precise coverage (DevTools protocol), merged over 5 page loads",
+ "functions_total": 103,
+ "functions_called": 90,
+ "characters_total": 43876,
+ "characters_executed": 42939,
+ "percent_functions": 87.4,
+ "percent_code": 97.9,
+ "named_functions_never_called": [
+  "$.onclick",
+  "downloadJSON",
+  "$.onchange",
+  "b.onclick",
+  "missing",
+  "d.querySelector.onclick"
+ ]
+}

@@ -1,0 +1,446 @@
+name: CI/CD
+
+# One pipeline for every change: plan -> checks and tests -> AI review -> image build ->
+# deployment with canary analysis and automatic rollback -> failure triage -> insights.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run every job, ignoring the change impact analysis
+        type: boolean
+        default: true
+
+# Least privilege by default; a job that needs more asks for it itself.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: '3.13'
+  NODE_VERSION: '22'
+  AI_MODEL: ${{ vars.AI_MODEL }}
+
+jobs:
+  # ------------------------------------------------------------------ 1. plan
+  plan:
+    name: Plan (change impact)
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.select.outputs.node }}
+      python: ${{ steps.select.outputs.python }}
+      a3node: ${{ steps.select.outputs.a3node }}
+      a3python: ${{ steps.select.outputs.a3python }}
+      a3cli: ${{ steps.select.outputs.a3cli }}
+      image: ${{ steps.select.outputs.image }}
+      docs_only: ${{ steps.select.outputs.docs_only }}
+      base: ${{ steps.refs.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - id: refs
+        name: Find the commit to compare with
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="${PR_BASE:-$BEFORE}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=0000000; fi
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - id: select
+        name: Select the jobs this change needs
+        env:
+          FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+        run: python ci/select_tests.py "${{ steps.refs.outputs.base }}" "$GITHUB_SHA"
+
+  # --------------------------------------------------------- 2. checks and tests
+  test:
+    name: Static checks and tests
+    needs: plan
+    if: needs.plan.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install Python dependencies
+        run: pip install -r requirements-lock.txt coverage 2>&1 | tail -n 3
+      - name: Static checks (every source file must load)
+        run: |
+          mkdir -p ci-out/logs
+          set -o pipefail
+          {
+            for f in backend/*.mjs frontend/app.js scripts/*.mjs tests/*.mjs tests/assignment3/*.mjs; do node --check "$f" || exit 1; done
+            python -m compileall -q pipeline ci scripts tests ml
+            python -c "import json,sys; [json.load(open(f,encoding='utf8')) for f in ('pipeline/config.json','ci/failure_kb.json','package.json')]"
+            echo "static checks passed"
+          } 2>&1 | tee ci-out/logs/static.log
+      - name: Node.js tests with coverage
+        if: needs.plan.outputs.node == 'true'
+        run: |
+          set -o pipefail
+          node --test --experimental-test-coverage tests/*.test.mjs 2>&1 | tee ci-out/logs/node-tests.log
+      - name: Python pipeline tests with coverage
+        if: needs.plan.outputs.python == 'true'
+        run: |
+          set -o pipefail
+          { coverage run --branch --source=pipeline -m unittest discover -s tests -p "test_*.py" && coverage report | tail -n 4; } 2>&1 | tee ci-out/logs/python-tests.log
+      - name: Assignment 3 suites, API and backend
+        if: needs.plan.outputs.a3node == 'true'
+        env:
+          NEI_PYTHON: python
+        run: |
+          set -o pipefail
+          node --test tests/assignment3/bb_api.mjs tests/assignment3/bb_api_empty.mjs tests/assignment3/wb_node.mjs 2>&1 | tee ci-out/logs/a3-node.log
+      - name: Assignment 3 suite, pipeline white-box
+        if: needs.plan.outputs.a3python == 'true'
+        run: |
+          set -o pipefail
+          python tests/assignment3/wb_python.py 2>&1 | tee ci-out/logs/a3-python.log
+      - name: Assignment 3 suite, command line
+        if: needs.plan.outputs.a3cli == 'true'
+        run: |
+          set -o pipefail
+          python tests/assignment3/bb_cli.py 2>&1 | tee ci-out/logs/a3-cli.log
+      - name: Test summary
+        if: always()
+        run: |
+          {
+            echo "## Test results"; echo; echo '| Suite | Result line |'; echo '|---|---|'
+            for f in ci-out/logs/*.log; do
+              line=$(grep -E "^# (pass|fail) |^Ran [0-9]+ tests|passed, [0-9]+ failed|^OK|^FAILED|static checks passed|^TOTAL" "$f" | tr '\n' ' ' | cut -c1-160)
+              echo "| $(basename "$f" .log) | ${line:-no result line (see log)} |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-logs
+          path: ci-out/logs
+          retention-days: 14
+
+  # ------------------------------------------------------------ 3. AI review
+  ai-review:
+    name: AI review and test generation
+    needs: plan
+    if: needs.plan.outputs.docs_only != 'true' && needs.plan.outputs.base != '0000000'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false   # code written by the model runs in this job
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2
+      - name: AI code review of the diff
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python ci/ai_review.py "${{ needs.plan.outputs.base }}" "$GITHUB_SHA" ci-out/ai
+      - name: AI test generation for changed files
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python ci/ai_testgen.py generate "${{ needs.plan.outputs.base }}" "$GITHUB_SHA" ci-out/ai
+      - name: Run the generated tests (no secrets in this step)
+        continue-on-error: true
+        run: python ci/ai_testgen.py run ci-out/ai
+      - name: Publish in the job summary
+        if: always()
+        run: cat ci-out/ai/review.md ci-out/ai/testgen.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true   # pull requests from forks have a read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat ci-out/ai/review.md ci-out/ai/testgen.md > ci-out/ai/comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --body-file ci-out/ai/comment.md
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ai-review
+          path: ci-out/ai
+          retention-days: 14
+
+  # ---------------------------------------------------------- 4. image build
+  build:
+    name: Build image
+    needs: [plan, test]
+    if: needs.plan.outputs.image == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.name.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: build
+        name: Build (layer cache from earlier runs) and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.name.outputs.image }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+      - name: Build summary
+        run: |
+          {
+            echo "## Image build"; echo
+            echo "- Image: \`${{ steps.name.outputs.image }}:${GITHUB_SHA::7}\`"
+            echo "- Digest: \`${{ steps.build.outputs.digest }}\`"
+            echo "- Pushed: ${{ github.event_name != 'pull_request' }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ------------------------------------- 5. deploy, canary analysis, rollback
+  deploy:
+    name: Deploy with canary analysis
+    needs: [plan, build]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: staging
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ${{ needs.build.outputs.image }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Start the stable version (the one in service)
+        id: stable
+        run: |
+          mkdir -p ci-out/deploy
+          if docker pull -q "$IMAGE:stable"; then
+            docker run -d --name nei-stable -p 4173:4173 "$IMAGE:stable"
+            python ci/smoke.py http://127.0.0.1:4173 nei-stable ci-out/deploy/stable.json | tee ci-out/deploy/stable.log
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "previous=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE:stable")" >> "$GITHUB_OUTPUT"
+          else
+            echo "No stable image yet: this is the first deployment." | tee ci-out/deploy/stable.log
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Start the candidate and run health check, smoke test and load
+        id: candidate
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          docker pull -q "$IMAGE:$GITHUB_SHA"
+          docker run -d --name nei-candidate -p 4174:4173 "$IMAGE:$GITHUB_SHA"
+          python ci/smoke.py http://127.0.0.1:4174 nei-candidate ci-out/deploy/candidate.json 2>&1 | tee ci-out/deploy/candidate.log
+      - name: Canary analysis (anomaly detection against the stable version)
+        id: canary
+        if: steps.candidate.outcome == 'success' && steps.stable.outputs.exists == 'true'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python ci/anomaly.py canary ci-out/deploy/stable.json ci-out/deploy/candidate.json ci-out/deploy 2>&1 | tee ci-out/deploy/canary.log
+      - name: Decide
+        id: decide
+        run: |
+          if [ "${{ steps.candidate.outcome }}" = "success" ] && [ "${{ steps.canary.outcome }}" != "failure" ]; then
+            echo "action=promote" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=rollback" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Promote the candidate to stable
+        if: steps.decide.outputs.action == 'promote'
+        run: |
+          {
+            echo "## Deployment: promoted"; echo
+            cat ci-out/deploy/canary.md 2>/dev/null || echo "No stable version existed, so there was no canary comparison (first deployment)."
+            echo; echo '```text'; cat ci-out/deploy/candidate.log; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:stable" && docker push -q "$IMAGE:stable"
+            echo "\`$IMAGE:stable\` now points to \`${GITHUB_SHA::7}\`." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Branch \`$GITHUB_REF_NAME\` is not main: the candidate is healthy, but the stable tag is moved only from main." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Roll back, verify the stable version and diagnose
+        if: steps.decide.outputs.action == 'rollback'
+        run: |
+          docker logs nei-candidate > ci-out/deploy/candidate-container.log 2>&1 || true
+          docker rm -f nei-candidate >/dev/null 2>&1 || true
+          cat ci-out/deploy/candidate.log ci-out/deploy/canary.log ci-out/deploy/candidate-container.log > ci-out/deploy/failure.log 2>/dev/null || true
+          {
+            echo "## Deployment: rolled back automatically"; echo
+            echo "The candidate \`${GITHUB_SHA::7}\` was stopped and was **not** promoted."
+            if [ "${{ steps.stable.outputs.exists }}" = "true" ]; then
+              code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4173/api/health)
+              echo "The stable version (\`${{ steps.stable.outputs.previous }}\`) stayed in service the whole time; its health check after the rollback returned HTTP $code."
+            else
+              echo "There is no stable version to fall back to (first deployment)."
+            fi
+            echo; cat ci-out/deploy/canary.md 2>/dev/null; echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          python ci/triage.py ci-out/deploy/failure.log ci-out/deploy --context "deployment of ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: deployment
+          path: ci-out/deploy
+          retention-days: 14
+      - name: Fail the job after a rollback
+        if: steps.decide.outputs.action == 'rollback'
+        run: |
+          echo "::error::Deployment of ${GITHUB_SHA::7} was rolled back. See the job summary for the diagnosis."
+          exit 1
+
+  # -------------------------------------------------------- 6. failure triage
+  triage:
+    name: Failure triage
+    needs: [plan, test, ai-review, build]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt anthropic 2>&1 | tail -n 2
+      - name: Collect the logs of the failed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out/failed
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --paginate \
+            --jq '.jobs[] | select(.conclusion=="failure") | "\(.id) \(.name)"' > ci-out/failed/jobs.txt
+          while read -r id name; do
+            echo "failed job: $name"
+            gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$id/logs" > "ci-out/failed/$id.log" || true
+          done < ci-out/failed/jobs.txt
+      - name: Classify the failure and recommend a recovery
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          names=$(cut -d' ' -f2- ci-out/failed/jobs.txt | paste -sd, -)
+          rm ci-out/failed/jobs.txt
+          python ci/triage.py ci-out/failed ci-out/triage --context "failed job(s): $names" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "$GITHUB_REPOSITORY" --body-file ci-out/triage/triage.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: triage
+          path: ci-out/triage
+          retention-days: 14
+
+  # ------------------------------------------------------------- 7. insights
+  insights:
+    name: Pipeline insights
+    needs: [plan, test, ai-review, build, deploy, triage]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt 2>&1 | tail -n 2
+      - name: Duration of this run against earlier runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out/insights
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?per_page=60" \
+            --jq '[.workflow_runs[] | {id, conclusion, event, head_sha, started: .run_started_at, updated: .updated_at,
+                   duration_s: (if .id == (env.GITHUB_RUN_ID|tonumber) then (now - (.run_started_at|fromdate)) else ((.updated_at|fromdate) - (.run_started_at|fromdate)) end)}]' \
+            > ci-out/insights/runs.json
+          python ci/anomaly.py runs ci-out/insights/runs.json "$GITHUB_RUN_ID" ci-out/insights >> "$GITHUB_STEP_SUMMARY"
+      - name: Job results of this run
+        run: |
+          {
+            echo; echo "## Jobs of this run"; echo; echo '| Job | Result |'; echo '|---|---|'
+            echo '| Plan | ${{ needs.plan.result }} |'
+            echo '| Static checks and tests | ${{ needs.test.result }} |'
+            echo '| AI review and test generation | ${{ needs.ai-review.result }} |'
+            echo '| Build image | ${{ needs.build.result }} |'
+            echo '| Deploy with canary analysis | ${{ needs.deploy.result }} |'
+            echo '| Failure triage | ${{ needs.triage.result }} |'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: insights
+          path: ci-out/insights
+          retention-days: 14

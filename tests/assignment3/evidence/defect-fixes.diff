@@ -1,0 +1,214 @@
+diff --git a/tests/assignment3/evidence/source-before-fixes/server.mjs b/backend/server.mjs
+index 0f29cd1..d757111 100644
+--- a/tests/assignment3/evidence/source-before-fixes/server.mjs
++++ b/backend/server.mjs
+@@ -54,11 +54,21 @@ async function executionLog(limit){try{const lines=(await readFile(file('artifac
+ const port=Number(process.env.PORT||4173);
+ const json=(res,code,value)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
+ const fail=(status,message)=>{const e=new Error(message);e.status=status;return e;};
+-async function body(req){let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>64000)throw fail(413,'Request exceeds 64 KB.');chunks.push(chunk);}try{const value=JSON.parse(Buffer.concat(chunks).toString());if(value===null||typeof value!=='object')throw 0;return value;}catch{throw fail(400,'Send a valid JSON request body.');}}
++// 23,000 characters (claim + evidence limits) can take up to 6 bytes each in JSON, so the byte limit is set above that.
++const BODY_LIMIT=160000;
++async function body(req,res){let chunks=[],size=0;
++ // An oversized body is read to its end without being kept, so the client receives the 413 instead of a dropped connection.
++ for await(const chunk of req){size+=chunk.length;if(size>BODY_LIMIT){chunks=null;if(size>4*BODY_LIMIT)break;}else chunks?.push(chunk);}
++ // Reading may have stopped early, so the client is told not to reuse this connection.
++ if(!chunks){res.setHeader('Connection','close');throw fail(413,'Request exceeds 160 KB.');}
++ try{const value=JSON.parse(Buffer.concat(chunks).toString());if(value===null||typeof value!=='object')throw 0;return value;}catch{throw fail(400,'Send a valid JSON request body.');}}
+ function csv(rows){const cell=s=>{let value=String(s??'');if(/^[=+\-@\t\r]/.test(value))value="'"+value;return '"'+value.replaceAll('"','""')+'"';};return rows.map(r=>r.map(cell).join(',')).join('\r\n');}
+ function cleanFilter(url){return {q:(url.searchParams.get('q')||'').toLowerCase().slice(0,200),label:url.searchParams.get('label')||'',split:url.searchParams.get('split')||''};}
+-const pageOf=url=>Math.max(1,Math.floor(Number(url.searchParams.get('page')))||1);
++const pageOf=url=>{const n=Math.floor(Number(url.searchParams.get('page')));return Number.isFinite(n)&&n>=1?Math.min(n,1e9):1;};
+ const PLOTS=['reliability','confidence-histogram','metric-comparison'];
++// Every API route and the one method it accepts; any other method on these paths is answered with 405.
++const API_METHODS={...Object.fromEntries(['health','summary','modules','dataset','examples','history','history/export','manifest','pipeline','hard-nei','evaluation','evaluation/errors','release','release/package'].map(r=>['/api/'+r,'GET'])),
++ '/api/predict':'POST','/api/pipeline/run':'POST','/api/hard-nei/reviews':'POST'};
+ 
+ const server=http.createServer(async(req,res)=>{
+  try{
+@@ -95,7 +105,7 @@ const server=http.createServer(async(req,res)=>{
+    return json(res,200,model.labels.map(label=>pairs.find(r=>r.split==='model-validation'&&r.label===label)));
+   }
+   if(p==='/api/predict'&&req.method==='POST'){
+-   const input=await body(req),claim=typeof input.claim==='string'?input.claim.trim():'',evidence=typeof input.evidence==='string'?input.evidence.trim():'';
++   const input=await body(req,res),claim=typeof input.claim==='string'?input.claim.trim():'',evidence=typeof input.evidence==='string'?input.evidence.trim():'';
+    if(claim.length<10||claim.length>3000||evidence.length<20||evidence.length>20000)return json(res,400,{error:'Use a claim of 10–3,000 characters and evidence of 20–20,000 characters.'});
+    const prediction={id:randomUUID(),created_at:new Date().toISOString(),claim,evidence,...predict(model,claim,evidence,temperature)};
+    history.unshift(prediction);history=history.slice(0,500);await persist();return json(res,200,prediction);
+@@ -110,21 +120,26 @@ const server=http.createServer(async(req,res)=>{
+   // Batch pipeline (P01 to P11)
+   if(p==='/api/pipeline'&&req.method==='GET')return json(res,200,{...await pipelineState(),job,log:await executionLog(40),policies:POLICIES});
+   if(p==='/api/pipeline/run'&&req.method==='POST'){
+-   const input=await body(req),policy=input.review_policy||'two-reviewer';
++   const input=await body(req,res),policy=input.review_policy||'two-reviewer';
+    if(!POLICIES.includes(policy))return json(res,400,{error:'Unknown review policy.'});
+    if(job.status==='running')return json(res,409,{error:'A pipeline run is already in progress.'});
+    await reviewWriting;
+-   job={status:'running',started_at:new Date().toISOString(),review_policy:policy,message:'Running the pipeline. Completed stages with valid checkpoints are skipped.',log:''};
++   // Each run owns one record. Its events may only change that record, and only once,
++   // so a late event of an earlier run can never overwrite the state of a newer run.
++   const run={status:'running',started_at:new Date().toISOString(),review_policy:policy,message:'Running the pipeline. Completed stages with valid checkpoints are skipped.',log:''};
++   job=run;let settled=false;
++   const settle=(status,message)=>{if(settled)return;settled=true;run.status=status;run.message=message;};
+    const child=spawn(process.env.NEI_PYTHON||'python',['-m','pipeline','run','--review-policy',policy],{cwd:ROOT,windowsHide:true,env:{...process.env,PYTHONIOENCODING:'utf-8'}});
+-   const collect=b=>{job.log=(job.log+b.toString()).slice(-12000);};
++   const collect=b=>{run.log=(run.log+b.toString()).slice(-12000);};
+    child.stdout.on('data',collect);child.stderr.on('data',collect);
+-   child.on('error',e=>{job={...job,status:'failed',message:'Python could not be started: '+e.message};});
++   child.on('error',e=>settle('failed','Python could not be started: '+e.message));
+    child.on('close',async code=>{
+-    try{await loadArtifacts();}catch(e){job={...job,status:'failed',message:e.message};return;}
++    if(settled)return;
++    try{await loadArtifacts();}catch(e){settle('failed',e.message);return;}
+     const state=await pipelineState(),waiting=state.stages.find(s=>s.status==='WAITING');
+-    if(code!==0)job={...job,status:'failed',message:'A stage failed. Completed stages keep their checkpoints; fix the cause and run again.'};
+-    else if(waiting)job={...job,status:'waiting',message:`${waiting.id} is waiting: ${waiting.message}`};
+-    else job={...job,status:'completed',message:`${state.completed} of ${state.total} stages are complete.`};
++    if(code!==0)settle('failed','A stage failed. Completed stages keep their checkpoints; fix the cause and run again.');
++    else if(waiting)settle('waiting',`${waiting.id} is waiting: ${waiting.message}`);
++    else settle('completed',`${state.completed} of ${state.total} stages are complete.`);
+    });
+    return json(res,202,{status:'running'});
+   }
+@@ -146,7 +161,7 @@ const server=http.createServer(async(req,res)=>{
+     items:filtered.slice((page-1)*limit,page*limit),total:filtered.length,page,pages:Math.ceil(filtered.length/limit)});
+   }
+   if(p==='/api/hard-nei/reviews'&&req.method==='POST'){
+-   const input=await body(req),reviewer=String(input.reviewer||'').trim().replace(/\s+/g,' '),note=typeof input.note==='string'?input.note.trim().slice(0,500):'';
++   const input=await body(req,res),reviewer=String(input.reviewer||'').trim().replace(/\s+/g,' '),note=typeof input.note==='string'?input.note.trim().slice(0,500):'';
+    if(reviewer.length<2||reviewer.length>40)return json(res,400,{error:'Enter a reviewer name of 2–40 characters.'});
+    if(!DECISIONS.includes(input.decision))return json(res,400,{error:'Choose insufficient, sufficient or unrelated.'});
+    const candidates=await optional('data/hard/candidates.json')||[];
+@@ -187,7 +202,11 @@ const server=http.createServer(async(req,res)=>{
+    catch{return json(res,404,{error:'The research package has not been built yet.'});}
+   }
+ 
+-  if(p.startsWith('/api/'))return json(res,404,{error:'API route not found.'});
++  if(p.startsWith('/api/')){
++   const allowed=API_METHODS[p]||(plot?'GET':null);
++   if(allowed){res.setHeader('Allow',allowed);return json(res,405,{error:`Method not allowed. Use ${allowed}.`});}
++   return json(res,404,{error:'API route not found.'});
++  }
+   if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed.'});
+   const files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/favicon.svg':'favicon.svg'};
+   if(!files[p])return json(res,404,{error:'Page not found.'});
+diff --git a/tests/assignment3/evidence/source-before-fixes/__main__.py b/pipeline/__main__.py
+index f1569d0..199ea9e 100644
+--- a/tests/assignment3/evidence/source-before-fixes/__main__.py
++++ b/pipeline/__main__.py
+@@ -21,8 +21,10 @@ def command_run(args):
+     controller = PipelineController(review_policy=args.review_policy)
+     force = "all" if args.force == ["all"] else (args.force or [])
+     unknown = [s for s in force if s not in controller.order] if force != "all" else []
++    if args.until and args.until not in controller.order:
++        unknown.append(args.until)
+     if unknown:
+-        sys.exit(f"Unknown stage: {', '.join(unknown)}")
++        sys.exit(f"Unknown stage: {', '.join(unknown)}. Stages are {controller.order[0]} to {controller.order[-1]}.")
+     result = controller.run(until=args.until, force=force)
+     if result["waiting"]:
+         print("\nThe pipeline is waiting for the hard NEI review. Start the app (npm start), open the Hard NEI review page "
+@@ -38,6 +40,9 @@ def command_status(args):
+     return 0
+ 
+ 
++BUNDLE_FIELDS = ("run_id", "model", "class_order", "temperature", "tolerance", "provisional", "metric_settings", "scores", "original_metrics")
++
++
+ def command_replay(args):
+     from .validator import replay
+     path = args.bundle or workspace_root() / "artifacts/release/replay-bundle.json"
+@@ -45,7 +50,15 @@ def command_replay(args):
+         bundle = read_json(path)
+     except FileNotFoundError:
+         sys.exit(f"No replay bundle at {path}. Run the pipeline through P11 first.")
+-    report = replay(bundle)
++    except (json.JSONDecodeError, UnicodeDecodeError) as error:
++        sys.exit(f"{path} is not a readable JSON file ({error}). Run the pipeline through P11 to write a new replay bundle.")
++    missing = [key for key in BUNDLE_FIELDS if not isinstance(bundle, dict) or key not in bundle]
++    if missing:
++        sys.exit(f"{path} is not a complete replay bundle; missing: {', '.join(missing)}.")
++    try:
++        report = replay(bundle)
++    except (AttributeError, KeyError, IndexError, TypeError, ValueError) as error:
++        sys.exit(f"{path} could not be replayed: its contents are damaged ({type(error).__name__}: {error}).")
+     for row in report["rows"]:
+         print(f"{row['test']:<5} {row['calibration']:<13} {row['metric']:<9} original {row['original']:.12f}  "
+               f"reproduced {row['reproduced']:.12f}  difference {row['difference']:.1e}  {'ok' if row['passed'] else 'MISMATCH'}")
+diff --git a/tests/assignment3/evidence/source-before-fixes/p01_import.py b/pipeline/stages/p01_import.py
+index 31281a3..9ad5667 100644
+--- a/tests/assignment3/evidence/source-before-fixes/p01_import.py
++++ b/pipeline/stages/p01_import.py
+@@ -22,6 +22,14 @@ def run(ctx):
+     missing = [p for p in inputs(ctx.config) if not (ctx.root / p).is_file()]
+     if missing:
+         raise FileNotFoundError("Missing SciFact files (" + ", ".join(missing) + "). Run: python scripts/download_data.py")
++    # The experiment is fixed to one SciFact release. A file that differs from it would silently
++    # change every later result, so it is refused here.
++    pinned = ctx.config["dataset"].get("sha256", {})
++    different = [p.rsplit("/", 1)[1] for p in inputs(ctx.config)
++                 if p.rsplit("/", 1)[1] in pinned and sha256_file(ctx.root / p) != pinned[p.rsplit("/", 1)[1]]]
++    if different:
++        raise ValueError("Not the SciFact release this experiment is fixed to: " + ", ".join(different) + " (SHA-256 differs from "
++                         "dataset.sha256 in pipeline/config.json). Download the files again with: python scripts/download_data.py")
+     corpus = {str(doc["doc_id"]): doc for doc in load_lines(ctx.root / CORPUS)}
+     raw_claims = [claim for path in CLAIM_FILES for claim in load_lines(ctx.root / path)]
+ 
+diff --git a/tests/assignment3/evidence/source-before-fixes/config.json b/pipeline/config.json
+index 9485617..46ffb82 100644
+--- a/tests/assignment3/evidence/source-before-fixes/config.json
++++ b/pipeline/config.json
+@@ -5,7 +5,12 @@
+     "name": "SciFact",
+     "source": "https://github.com/allenai/scifact",
+     "url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+-    "files": ["corpus.jsonl", "claims_train.jsonl", "claims_dev.jsonl"]
++    "files": ["corpus.jsonl", "claims_train.jsonl", "claims_dev.jsonl"],
++    "sha256": {
++      "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
++      "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0",
++      "claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217"
++    }
+   },
+   "class_order": ["SUPPORT", "REFUTE", "NEI"],
+   "splits": {
+diff --git a/tests/assignment3/evidence/source-before-fixes/store.py b/pipeline/store.py
+index 1da3b7f..9b02aef 100644
+--- a/tests/assignment3/evidence/source-before-fixes/store.py
++++ b/pipeline/store.py
+@@ -8,11 +8,13 @@ that a saved output is still the file that was published.
+ from datetime import datetime, timezone
+ import json
+ import os
++import time
+ 
+ from .common import compact, sha256_bytes, sha256_file
+ 
+ SCHEMA_VERSION = 1
+ MANIFEST = "artifacts/pipeline/artifact-manifest.json"
++REPLACE_WAIT_SECONDS = 5.0  # how long atomic_write waits for another program to close the file
+ 
+ 
+ def atomic_write(path, data):
+@@ -22,7 +24,20 @@ def atomic_write(path, data):
+         handle.write(data)
+         handle.flush()
+         os.fsync(handle.fileno())
+-    os.replace(temporary, path)
++    # On Windows a file cannot be replaced while another program has it open, for example the
++    # workbench reading the checkpoints for its status page. Such a read lasts milliseconds,
++    # so the replacement waits and tries again instead of failing the stage.
++    deadline, pause = time.monotonic() + REPLACE_WAIT_SECONDS, 0.01
++    while True:
++        try:
++            os.replace(temporary, path)
++            return
++        except PermissionError:
++            if time.monotonic() >= deadline:
++                temporary.unlink(missing_ok=True)
++                raise
++            time.sleep(pause)
++            pause = min(pause * 2, 0.2)
+ 
+ 
+ class ArtifactStore:
