@@ -96,8 +96,14 @@ data/         SciFact files, prepared pairs, hard NEI candidates and reviews, fr
 artifacts/    Model, scores, temperature, evaluation, release files, pipeline checkpoints
 tests/        Node tests (API, model) and Python tests (pipeline)
 scripts/      Dataset download, HTML report and hand-in ZIP helpers
+ci/           Scripts of the CI/CD pipeline: change impact, AI review, triage, anomaly detection
+.github/      GitHub Actions workflows (CI/CD pipeline and CodeQL)
 docs/         Full project documentation
 ```
+
+## CI/CD
+
+Every push and pull request runs the pipeline in `.github/workflows/ci.yml`: change impact analysis, tests, AI review, container build, deployment with canary analysis and automatic rollback, and failure triage. See section 15 of [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Data and licence
 
