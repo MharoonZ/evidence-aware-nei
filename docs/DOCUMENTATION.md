@@ -469,4 +469,32 @@ Model selection (validation, 277 pairs): accuracy 81.59%, Macro-F1 66.93%, NEI-F
 - **One rationale per paper.** When SciFact gives several rationale sets for a (claim, paper), the first is used as the evidence text (353 cases); all of them are excluded when selecting hard candidates.
 - **DeBERTa was not trained.** The requirements make it optional, subject to a resource trial. `python -m pipeline resource-trial` records what the machine has (`artifacts/pipeline/deberta-resource-trial.json`). On the development machine the libraries and memory are present but there is no GPU; the team's results use the CPU baseline.
 - **Project-specific splits.** Public train and dev claims are pooled and re-split, so the numbers are not comparable with the official SciFact leaderboard.
-- **Local, single-user app.** The server listens on 127.0.0.1 only and is not meant to be deployed on a network.
+- **Local, single-user app.** The server listens on 127.0.0.1 unless the `HOST` variable is set (the container image sets it to 0.0.0.0). It has no accounts and is not meant to be exposed on a public network.
+
+---
+
+## 15. CI/CD pipeline with AI automation
+
+The repository has one GitHub Actions pipeline, `.github/workflows/ci.yml`, and a CodeQL workflow, `.github/workflows/codeql.yml`. The scripts they call are in `ci/`. The Software Engineering Assignment 4 report in `docs/devops/` describes the implementation and its measured results.
+
+| Job | What it does | Script |
+|---|---|---|
+| Plan | Maps the changed files to the jobs that can be affected; a documentation-only change skips tests, build and deployment | `ci/select_tests.py` |
+| Static checks and tests | Loads every source file, then runs the project tests and the selected Assignment 3 suites with coverage | |
+| AI review and test generation | Sends the diff to a language model for a defect review, asks it for tests of the changed files and runs them without secrets; advisory, never blocks | `ci/ai_review.py`, `ci/ai_testgen.py`, `ci/llm.py` |
+| Build image | Builds the container image with the layer cache of earlier runs and pushes it to the GitHub Container Registry | `Dockerfile` |
+| Deploy with canary analysis | Starts the stable image and the candidate side by side, runs the health check, smoke test and load, compares them with an IsolationForest, then promotes the candidate or rolls back and diagnoses | `ci/smoke.py`, `ci/anomaly.py`, `ci/triage.py` |
+| Failure triage | Classifies the log of a failed job against labelled failure signatures (TF-IDF, cosine similarity) and recommends a recovery | `ci/triage.py`, `ci/failure_kb.json` |
+| Pipeline insights | Compares the duration of the run with earlier runs and flags an unusually slow one | `ci/anomaly.py` |
+
+Settings:
+
+- **Language model (optional).** The review, test generation and the written failure analysis need a repository secret named `ANTHROPIC_API_KEY`. Without it these steps report "not performed" and everything else works. The model can be changed with the repository variable `AI_MODEL` (default `claude-opus-5-5`). The key is read only by `ci/llm.py` through the environment and is never printed.
+- **Permissions.** The workflow token is read-only by default. Only the jobs that need more ask for it: `packages: write` to push the image, `pull-requests: write` to comment, `actions: read` to read run history, `security-events: write` for CodeQL.
+- **Deployment target.** There is no production server for this project. "Deployment" means: the image is published to the registry, and the tag `stable` is moved to it only after the candidate container passed the health check, the smoke test and the canary analysis on the runner. A failed candidate is stopped and `stable` is left unchanged.
+
+Run the image locally:
+
+```powershell
+docker run --rm -p 4173:4173 ghcr.io/mharoonz/evidence-aware-nei:stable
+```
