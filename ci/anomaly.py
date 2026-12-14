@@ -10,8 +10,9 @@ runs    Looks at the duration of earlier runs of the same workflow and says whet
 
 canary  Compares resource samples of the candidate container with samples of the stable
         container taken under the same load in the same job. An IsolationForest is fitted
-        on the stable samples and scores the candidate samples; simple ratios of the
-        medians act as a guard so that noise on a shared runner does not block a deploy.
+        on the stable samples and scores the candidate samples. Its verdict counts only
+        together with a shift of the medians that matters in practice, so that noise on a
+        shared runner does not block a deploy; very large shifts count on their own.
         Exit code 1 means "anomalous: do not promote".
 """
 import json
@@ -26,8 +27,10 @@ from sklearn.ensemble import IsolationForest
 LATENCY_RATIO_HARD = 3.0    # median latency at least 3 times the stable median
 MEMORY_RATIO_HARD = 1.5     # median memory at least 1.5 times the stable median
 FLAGGED_SHARE = 0.5         # more than half of the samples flagged by the forest ...
-LATENCY_RATIO_SOFT = 1.5    # ... and median latency at least 1.5 times the stable median
-MIN_LATENCY_MS = 20.0       # differences below this are treated as noise
+LATENCY_RATIO_SOFT = 1.5    # ... and median latency at least 1.5 times the stable median,
+MEMORY_RATIO_SOFT = 1.15    # ... or median memory at least 1.15 times the stable median
+MIN_LATENCY_MS = 20.0       # differences below these two values are treated as noise
+MIN_MEMORY_MIB = 10.0
 
 
 def write(out, name, lines, data):
@@ -84,8 +87,14 @@ def canary(stable_path, candidate_path, out):
         reasons.append(f"candidate median latency {med(candidate, 'latency_ms'):.1f} ms is {latency_ratio:.1f} times the stable baseline {med(stable, 'latency_ms'):.1f} ms")
     if memory_ratio >= MEMORY_RATIO_HARD:
         reasons.append(f"candidate memory {med(candidate, 'mem_mib'):.0f} MiB is {memory_ratio:.1f} times the stable baseline {med(stable, 'mem_mib'):.0f} MiB")
-    if share > FLAGGED_SHARE and latency_ratio >= LATENCY_RATIO_SOFT and material and not reasons:
-        reasons.append(f"{share:.0%} of candidate samples flagged by IsolationForest and median latency is {latency_ratio:.1f} times the stable baseline")
+    memory_gain = med(candidate, "mem_mib") - med(stable, "mem_mib")
+    if share > FLAGGED_SHARE and not reasons:
+        # The forest alone is not trusted: on a shared runner it also flags samples of an
+        # unchanged version. It decides only together with a shift that matters in practice.
+        if latency_ratio >= LATENCY_RATIO_SOFT and material:
+            reasons.append(f"{share:.0%} of candidate samples flagged by IsolationForest and median latency is {latency_ratio:.1f} times the stable baseline")
+        elif memory_ratio >= MEMORY_RATIO_SOFT and memory_gain >= MIN_MEMORY_MIB:
+            reasons.append(f"{share:.0%} of candidate samples flagged by IsolationForest and candidate memory {med(candidate, 'mem_mib'):.0f} MiB is {memory_ratio:.2f} times the stable baseline {med(stable, 'mem_mib'):.0f} MiB (+{memory_gain:.0f} MiB)")
     lines = ["## Canary analysis: candidate against stable", "",
              "| Metric (median of samples) | Stable | Candidate | Ratio |", "|---|---|---|---|",
              f"| Prediction latency | {med(stable, 'latency_ms'):.1f} ms | {med(candidate, 'latency_ms'):.1f} ms | {latency_ratio:.2f} |",
